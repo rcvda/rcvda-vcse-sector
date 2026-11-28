@@ -329,3 +329,5 @@ html[data-theme="dark"] .rcvda-vcse-sector .snapchip.is-active{color:#10203f;}
 .rcvda-vcse-sector .snapnote svg{color:var(--wp--preset--color--brand-light,#033E8C);flex:none;margin-top:2px;}
 .rcvda-vcse-sector .snapnote b{color:var(--wp--preset--color--contrast,#0E1F40);font-weight:700;}
 .rcvda-vcse-sector .notcap{font-size:.86rem;font-style:italic;color:var(--wp--preset--color--muted,#51607A);border:1px dashed var(--wp--preset--color--divider,#D4DEEA);border-radius:10px;padding:16px 18px;text-align:center;}
+
+.rcvda-vcse-sector .bar-row .lab:has(.gl){overflow:visible;}
