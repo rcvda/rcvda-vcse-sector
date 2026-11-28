@@ -2,7 +2,7 @@
 Contributors: RCVDA
 Requires at least: 6.0
 Tested up to: 6.6
-Stable tag: 0.5.34
+Stable tag: 0.5.35
 License: GPLv2 or later
 
 "State of the Sector" — a living, weekly-updated dashboard of the registered VCSE sector size across the five Tees Valley authorities.
@@ -27,6 +27,9 @@ estate-wide and tracks dark mode). No external JavaScript libraries are used.
 [rcvda_vcse_sector title="State of the Sector"]  — override the heading
 
 == Changelog ==
+
+= 0.5.35 =
+Snapshot Browser: step through the seven full captures (2019, 2022, 2024, March 2026, plus the recent weekly snapshots) with pills or the arrows; the whole dashboard re-renders as at the chosen date. The four historical anchors are reconstructed from the statutory registers — registered counts, when the sector was founded, charity income, workforce (employees and volunteers) and legal structure — with each panel marking "not captured" where a measure cannot be reached that far back (digital presence only). The over-time charts mark the reconstruction / weekly-data method boundary. Historical spine anchors corrected to located (placed) counts; ResizeObserver re-render debounced to clear a console warning.
 = 0.3.0 =
 New masthead intro and VCFSE house terminology across the dashboard. The KPI strip is rebuilt as two data-basis groups — "All VCFSE · whole registered sector" (active count + NAVCA whole-sector estimate) as white grey-edged tiles, and "Registered charities only" (turnover, median income, top-10 share, website) as filled charity-indigo tiles, with a caption explaining that income and websites exist only on the Charity Commission register. The website figure is now charities-denominated (declared a website divided by registered charities) rather than diluted across the non-charity segments. No change to the data spine, over-time charts or snapshot-detail sections.
 

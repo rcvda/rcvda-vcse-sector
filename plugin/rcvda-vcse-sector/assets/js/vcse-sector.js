@@ -80,10 +80,20 @@
       return '<div class="gh">'+esc(sec[0])+'</div><dl>'+items+'</dl>'; }).join(''); }
 
 
+  function snapDatesList(S){ return (S.AGG&&S.AGG.snapshots)?Object.keys(S.AGG.snapshots).sort():[]; }
+  function snapLabel(d){ var p=d.split('-'); var mo=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+p[1]-1];
+    return (['2026-11-24','2026-11-25'].indexOf(d)>=0)?((+p[2])+" "+mo):(mo+" "+p[0]); }
+  function isPartialSnap(S,d){ var b=S.AGG&&S.AGG.snapshots&&S.AGG.snapshots[d]; var tv=b&&(b["Tees Valley"]||b.Hartlepool); return !!(tv&&tv._partial); }
+  function buildSnapCtl(S){ var host=S.q('.j-snapctl'); if(!host) return; var ds=snapDatesList(S); if(ds.length<2){ host.innerHTML=''; return; }
+    var sel=selDate(S)||ds[ds.length-1], i=ds.indexOf(sel);
+    var pills=ds.map(function(d){ var on=d===sel, pr=isPartialSnap(S,d); return '<button type="button" class="snapchip'+(on?' is-active':'')+(pr?' is-partial':'')+'" data-d="'+d+'" aria-pressed="'+(on?'true':'false')+'">'+esc(snapLabel(d))+'</button>'; }).join('');
+    var note=isPartialSnap(S,sel)?'<div class="snapnote">'+vicon('calendar',14)+'<span><b>Archive snapshot</b>, reconstructed from the registers: counts, founding, income, workforce and legal structure (income and workforce from each charity\u2019s latest annual return filed by this date). Only <b>digital presence</b> \u2014 whether a charity had a website then \u2014 isn\u2019t captured this far back; that panel marks itself.</span></div>':'';
+    host.innerHTML='<div class="snaprow"><button type="button" class="snapnav j-snapprev" aria-label="Earlier snapshot"'+(i<=0?' disabled':'')+'>\u2039</button><div class="snapchips">'+pills+'</div><button type="button" class="snapnav j-snapnext" aria-label="Later snapshot"'+(i>=ds.length-1?' disabled':'')+'>\u203a</button></div>'+note;
+  }
   function markup(title,area){
     return '<div class="wrap">'
       +'<header class="masthead"><div><div class="eyebrow">'+esc(area)+' · Registered VCFSE Sector · Living time series</div><h1>'+esc(title)+'</h1></div>'
-      +'<div class="meta">Latest snapshot <b class="j-snap">—</b><br>Updated weekly · Source: Find That Charity</div>'
+      +'<div class="meta">Snapshot <b class="j-snap">—</b><br>Updated weekly · Source: Find That Charity</div>'
       +'<p class="lede"><b>State of the Sector</b> is a timed series produced by Redcar and Cleveland Voluntary Development Agency (RCVDA) that records the registered <b>Voluntary, Community, Faith and Social-Enterprise</b> (VCFSE) sector <b>based-in and trading from</b> the <b>five Tees Valley Authorities</b>. It brings together <b>Registered Charities</b> – including Charitable Incorporated Organisations (CIOs); <b>Social Enterprises</b> – including Community Interest Companies (CICs), Registered Friendly Societies and Mutuals; and <b>Community Amateur Sports Clubs</b> (CASCs).</p></header>'
       +'<div class="note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
       +'<div><b>A living measure.</b> This dashboard reads the open dataset that RCVDA rebuilds every Monday from Find That Charity, so each weekly point appears automatically. The over-time charts are seeded from earlier snapshots; the detailed analytics describe the latest snapshot and build up week by week. Data: <a href="https://github.com/rcvda/tees-valley-vcse-sector" target="_blank" rel="noopener">rcvda/tees-valley-vcse-sector</a> (CC&nbsp;BY-NC-SA&nbsp;4.0).</div></div>'
@@ -97,6 +107,8 @@
       +'<button type="button" class="borchip" data-value="Redcar-and-Cleveland" aria-pressed="false" style="--cat:var(--la-redcar-cleveland,#217887)">Redcar &amp; Cleveland</button>'
       +'<button type="button" class="borchip" data-value="Stockton-on-Tees" aria-pressed="false" style="--cat:var(--la-stockton,#1D8AD7)">Stockton-on-Tees</button>'
       +'</div></div>'
+      +'<div class="band band--snap"><h3>'+vicon("calendar",20)+'Snapshot Browser</h3><div class="rule"></div></div>'
+      +'<div class="snapctl j-snapctl"></div>'
       +'<div class="band"><h3>'+vicon("gauge",20)+'Headline Figures</h3><div class="rule"></div></div>'
       +'<section class="kpis j-kpis"><div class="loading">Loading the latest snapshot…</div></section>'
 
@@ -156,12 +168,18 @@
     var reRender=function(){ if(S.DATA.length||S.AGG) render(S); };
     if('MutationObserver' in window){ new MutationObserver(reRender).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']}); }
     if(window.matchMedia){ try{ window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',reRender); }catch(e){} }
-    if('ResizeObserver' in window){ new ResizeObserver(reRender).observe(S.q('.j-chart1')); }
+    if('ResizeObserver' in window){ var _rw=0,_raf=0; new ResizeObserver(function(ents){ var w=ents&&ents[0]&&ents[0].contentRect?Math.round(ents[0].contentRect.width):0; if(w===_rw) return; _rw=w; if(_raf) return; _raf=requestAnimationFrame(function(){ _raf=0; reRender(); }); }).observe(S.q('.j-chart1')); }
     S.root.querySelectorAll('.segchips .borchip').forEach(function(b){ b.addEventListener('click',function(){ var hid=S.q('.j-seg'); if(hid.value===b.getAttribute('data-value')) return; hid.value=b.getAttribute('data-value'); S.root.querySelectorAll('.segchips .borchip').forEach(function(x){ var on=(x===b); x.classList.toggle('is-active',on); x.setAttribute('aria-pressed',on?'true':'false'); }); render(S); }); });
     S.root.querySelectorAll('.j-borchips .borchip').forEach(function(b){ b.addEventListener('click',function(){ var hid=S.q('.j-bor'); if(hid.value===b.getAttribute('data-value')) return; hid.value=b.getAttribute('data-value'); S.root.querySelectorAll('.j-borchips .borchip').forEach(function(x){ var on=(x===b); x.classList.toggle('is-active',on); x.setAttribute('aria-pressed',on?'true':'false'); }); var nv=hid.value; S.hidden1={}; if(nv!=="TV"){ BORO.forEach(function(bb){ if(bb[0]!==nv) S.hidden1[bb[0]]=true; }); } render(S); }); });
     S.q('.j-range').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b)return;
       S.range=b.getAttribute('data-r');
       this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); });
+      render(S); });
+    S.q('.j-snapctl').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; var ds=snapDatesList(S); var cur=ds.indexOf(selDate(S));
+      if(b.classList.contains('snapchip')) S.sel=b.getAttribute('data-d');
+      else if(b.classList.contains('j-snapprev')){ if(cur>0) S.sel=ds[cur-1]; else return; }
+      else if(b.classList.contains('j-snapnext')){ if(cur<ds.length-1) S.sel=ds[cur+1]; else return; }
+      else return;
       render(S); });
   }
   function parseSpine(t){
@@ -191,12 +209,14 @@
     var latest="—";
     if(S.AGG && S.AGG.latest) latest=S.AGG.latest;
     else if(S.DATA.length){ var d=S.DATA.map(function(r){return r.date;}).sort(); latest=d[d.length-1]; }
+    S.sel=(S.AGG&&S.AGG.latest)?S.AGG.latest:latest;
     S.q('.j-snap').textContent=fmtDate(latest);
     S.q('.j-built').textContent="Built "+fmtDate(latest)+(live?" · read live from the open dataset.":" · showing the bundled copy (live fetch unavailable).");
     render(S);
   }
-  function latestDate(S){ if(S.AGG&&S.AGG.latest) return S.AGG.latest; var d=S.DATA.map(function(r){return r.date;}).sort(); return d[d.length-1]; }
-  function scopeAgg(S,scope){ if(!S.AGG||!S.AGG.snapshots) return null; var blk=S.AGG.snapshots[S.AGG.latest]; if(!blk) return null; return blk[scope==="TV"?"Tees Valley":scope]||null; }
+  function latestDate(S){ if(S.sel) return S.sel; if(S.AGG&&S.AGG.latest) return S.AGG.latest; var d=S.DATA.map(function(r){return r.date;}).sort(); return d[d.length-1]; }
+  function selDate(S){ return S.sel||(S.AGG&&S.AGG.latest)||null; }
+  function scopeAgg(S,scope){ if(!S.AGG||!S.AGG.snapshots) return null; var blk=S.AGG.snapshots[selDate(S)]; if(!blk) return null; return blk[scope==="TV"?"Tees Valley":scope]||null; }
 
   /* ---- spine series helpers (trends) ---- */
   function boroughSeries(S,bor,measure){
@@ -226,7 +246,7 @@
     return S.DATA.filter(function(r){return r.bor===scope&&r.seg===seg;}).map(function(r){return {t:r.t,date:r.date,v:r.active,partial:false};}).sort(function(a,b){return a.t-b.t;});
   }
 
-  function render(S){ _GL=(S.GLOSS||null); buildGloss(S);
+  function render(S){ _GL=(S.GLOSS||null); buildGloss(S); buildSnapCtl(S); if(S.q('.j-snap')) S.q('.j-snap').textContent=fmtDate(selDate(S));
     var col=colours(S.root); S.col=col;
     var measure=S.q('.j-seg').value, scope=S.q('.j-bor').value;
     computeWindow(S);
@@ -286,7 +306,7 @@
   ONS_TB={"Darlington":{all:[410, 675, 1200, 500, 290, 180, 110, 35, 35, 15],np:[15, 15, 25, 25, 10, 10, 5, 0, 0, 0]},"Hartlepool":{all:[235, 430, 850, 325, 190, 110, 55, 20, 25, 5],np:[5, 15, 25, 25, 10, 5, 5, 0, 0, 0]},"Middlesbrough":{all:[330, 700, 1310, 540, 315, 170, 120, 55, 40, 20],np:[5, 20, 25, 15, 20, 10, 5, 0, 0, 0]},"Redcar-and-Cleveland":{all:[295, 705, 1165, 400, 290, 145, 95, 40, 25, 15],np:[10, 20, 35, 25, 15, 5, 5, 0, 0, 0]},"Stockton-on-Tees":{all:[610, 1185, 2010, 780, 460, 315, 225, 90, 85, 25],np:[10, 25, 40, 30, 25, 10, 5, 0, 0, 0]}};
   ONS_TB["Tees Valley"]=(function(){ var t={all:[0,0,0,0,0,0,0,0,0,0],np:[0,0,0,0,0,0,0,0,0,0]}; ["Hartlepool","Middlesbrough","Redcar-and-Cleveland","Stockton-on-Tees","Darlington"].forEach(function(k){ for(var i=0;i<10;i++){ t.all[i]+=ONS_TB[k].all[i]; t.np[i]+=ONS_TB[k].np[i]; } }); return t; })();
   function gvaTile(S,A){
-    var blk=S.AGG&&S.AGG.snapshots&&S.AGG.snapshots[S.AGG.latest], key=null;
+    var blk=S.AGG&&S.AGG.snapshots&&S.AGG.snapshots[selDate(S)], key=null;
     if(blk){ for(var k in blk){ if(blk[k]===A){ key=k; break; } } }
     var g=key&&GVA_M[key];
     if(!g) return [gbpFull(A.median_income),"Median income","of those reporting"];
@@ -306,11 +326,11 @@
     "Redcar-and-Cleveland":{employees:253,employees_n:10,volunteers:2306,volunteers_n:120},
     "Stockton-on-Tees":{employees:1836,employees_n:30,volunteers:11543,volunteers_n:200},
     "Tees Valley":{employees:5134,employees_n:93,volunteers:25851,volunteers_n:672}};
-  function aggKey(S,A){ var blk=S.AGG&&S.AGG.snapshots&&S.AGG.snapshots[S.AGG.latest]; if(blk){ for(var k in blk){ if(blk[k]===A) return k; } } return null; }
+  function aggKey(S,A){ var blk=S.AGG&&S.AGG.snapshots&&S.AGG.snapshots[selDate(S)]; if(blk){ for(var k in blk){ if(blk[k]===A) return k; } } return null; }
   function wfTile(S,A,f,label){
-    // live: A.workforce from the weekly runner (from 25/11/2026); fallback: the fixed September figures
     var L=A.workforce;
-    if(L&&L[f+"_n"]) return [commas(L[f]),label,commas(L[f+"_n"])+" charities reporting"];
+    if(L&&L[f+"_n"]!=null) return [commas(L[f]),label,commas(L[f+"_n"])+" charities reporting"];
+    if(A._partial) return ["—",label,"not captured for this snapshot"];
     var w=WF[aggKey(S,A)];
     if(!w) return ["–",label,"not available"];
     return [commas(w[f]),label,w[f+"_n"]+" reporting · Sep 2026"];
@@ -321,13 +341,12 @@
     function tile(it,grp){ return '<div class="kpi '+grp+'"><div class="v tnum">'+esc(it[0])+'</div><div class="l">'+esc(it[1])+'</div><div class="s">'+esc(it[2])+'</div></div>'; }
     var charN=(A.legal&&A.legal.total_charities)||0;
     var webChar=charN?Math.round(100*A.has_web/charN):A.web_pct;
-    var allTiles=[
-      [commas(A.active),"Registered Orgs","based-in · "+fmtDate(latestDate(S))],
-      ["~"+commas(A.navca.total),"Est. Whole Sector","inc. unregistered"]
-    ];
+    var _hasInc=(A.sector_value!=null&&A.income_bands);
+    var allTiles=[[commas(A.active),"Registered Orgs","based-in · "+fmtDate(latestDate(S))]];
+    allTiles.push(A.navca?["~"+commas(A.navca.total),"Est. Whole Sector","inc. unregistered"]:["—","Est. Whole Sector","not captured for this snapshot"]);
     var charTiles=[
-      [gbp(A.sector_value),"Sector turnover","latest-year income"],
-      gvaTile(S,A),
+      _hasInc?[gbp(A.sector_value),"Sector turnover","latest-year income"]:["—","Sector turnover","not captured for this snapshot"],
+      _hasInc?gvaTile(S,A):["—","Income vs GVA","not captured"],
       wfTile(S,A,"employees","Employees"),
       wfTile(S,A,"volunteers","Volunteers")
     ];
@@ -338,6 +357,7 @@
 
   function renderDetail(S,A,sLabel){
     var col=S.col;
+    function NC(hs,sub,msg){ msg=msg||'Not captured for this snapshot'; (hs||[]).forEach(function(h){ var x=S.q(h); if(x) x.innerHTML='<div class="notcap">'+esc(msg)+'</div>'; }); if(sub){ var e=S.q(sub); if(e) e.textContent=msg; } }
     // Count + share cell for bar rows: count and percentage in fixed columns so both align.
     function cp(n,d,pre){ return '<span class="cn">'+(pre||'')+commas(n)+'</span><em class="pc">'+pct(n,d)+'</em>'; }
     // by type
@@ -370,6 +390,7 @@
        +grpHTML("Registered Societies",soc,cic+soc,col.seg.Societies,'soc',[["Community Benefit Societies",T.community_benefit||0],["Co-operative Societies",T.co_operative||0],["Credit Unions",T.credit_union||0],["Working Men\u2019s Clubs",T.working_mens_club||0],["Friendly Societies",T.friendly_society||0],["Other Registered Societies",T.other||0]],"Society Sub-types Appear from the Next Snapshot");
     })();
     // legal
+    if(!A.legal){ NC(['.j-legalsplit','.j-legalgrp'],'.j-legalsub'); } else {
     var L=A.legal; S.q('.j-legalsub').textContent=commas(L.total_charities)+" active registered charities";
     var inc=L.incorporated, uninc=L.unincorporated, tot=inc+uninc||1;
     S.q('.j-legalsplit').innerHTML='<div style="flex:'+inc+';background:'+col.seg.Charities+'" title="Incorporated">'+(inc/tot>0.12?"Incorporated "+commas(inc)+" · "+pct(inc,tot):"")+'</div>'
@@ -378,6 +399,7 @@
     S.q('.j-legalgrp').innerHTML=
       grpHTML("Incorporated",inc,inc+uninc,col.seg.Charities,'chr',[["CIO \u2014 Foundation",L.cio_foundation],["CIO \u2014 Association",L.cio_association],["Charitable Company",L.charitable_company],["Other Incorporated",incOther]])
      +grpHTML("Unincorporated",uninc,inc+uninc,col.accent,'unc',[["Trust",L.trust],["Other Unincorporated (Mainly Associations)",uncOther]]);
+    }
     // decades — horizontal bars, stacked by segment type (handles legacy flat shape too)
     var DEC_ORDER=["Societies","Charities","CICs","CASCs"];
     function decSegs(d){ var v=A.decades[d]; if(v&&typeof v==='object'){ return DEC_ORDER.map(function(s){return [s,v[s]||0];}); } return [["",(+v||0)]]; }
@@ -390,6 +412,7 @@
     var present=DEC_ORDER.filter(function(s){ return DECADES.some(function(d){ var v=A.decades[d]; return v&&typeof v==='object'&&(v[s]||0)>0; }); });
     S.q('.j-decleg').innerHTML=present.map(function(s){ return '<span class="legitem"><span class="dot" style="background:'+col.seg[s]+'"></span>'+gl(segLabel(s))+'</span>'; }).join('');
     // income bands
+    if(!A.income_bands){ NC(['.j-income'],'.j-incsub'); } else {
     var repN=BANDS.reduce(function(a,b){return a+(A.income_bands[b]||0);},0);
     var chTot=(A.by_segment&&A.by_segment.Charities)||repN, noInc=Math.max(0,chTot-repN);
     S.q('.j-incsub').textContent="% of all "+commas(chTot)+" registered charities · reporting: avg "+gbpFull(A.avg_income)+" · median "+gbpFull(A.median_income);
@@ -397,16 +420,21 @@
     S.q('.j-income').innerHTML=BANDS.map(function(b){ var n=A.income_bands[b]||0;
       return '<div class="bar-row"><div class="lab">'+b+'</div><div class="track"><div class="fill" style="width:'+(100*n/maxB)+'%"></div></div><div class="val">'+cp(n,chTot)+'</div></div>'; }).join("")
       +'<div class="bar-row bar-row--none"><div class="lab">No income recorded</div><div class="track"><div class="fill" style="width:'+(100*noInc/maxB)+'%"></div></div><div class="val">'+cp(noInc,chTot)+'</div></div>';
+    }
     // size
+    if(!A.size){ NC(['.j-size']); } else {
     var sz=A.size, sv=A.sector_value||1;
     S.q('.j-size').innerHTML=[["large","£100k and over"],["medium","£10k–£100k"],["small","under £10k"],["none","no income reported"]].map(function(k){ var b=sz[k[0]];
       return '<div class="size-row"><div class="sl">'+({large:"Large",medium:"Medium",small:"Small",none:"None"})[k[0]]+'<small>'+k[1]+'</small></div>'
         +'<div class="track"><div class="fill" style="width:'+(b.pct||(b.n?2:0))+'%;background:'+S.accFill+'"></div></div>'
         +'<div class="sv">'+commas(b.n)+'<small>'+gbp(b.val)+' · '+pct(b.val,sv)+'</small></div></div>'; }).join("");
+    }
     // concentration
+    if(!A.concentration){ NC(['.j-conctop','.j-concmini'],'.j-concsub'); } else {
     S.q('.j-concsub').textContent="Share of the sector's "+gbp(A.sector_value)+" held by the largest organisations";
     var t10=A.concentration.top10; S.q('.j-conctop').style.width=t10+"%"; S.q('.j-conctop').textContent=t10>=12?("Top 10 = "+t10+"%"):"";
     S.q('.j-concmini').innerHTML='<div class="r"><span class="k">Largest 10 organisations</span><span>'+t10+'% of the money</span></div><div class="r"><span class="k">Largest 25 organisations</span><span>'+A.concentration.top25+'% of the money</span></div>';
+    }
     // ONS business-base comparison — same ten turnover bands for all three series.
     (function(){
       var key=aggKey(S,A), O=ONS_TB[key], ch=A.income_bands_ons, host=S.q('.j-onscmp');
@@ -429,25 +457,31 @@
         +'<p class="ons-note"><b>Businesses</b> are VAT and/or PAYE registered enterprises on the ONS business register; sole traders registered for neither are not counted. ONS rounds each count to the nearest 5, so totals are the sum of the bands. Business turnover is mostly from VAT returns for an earlier year. <b>Non-profit bodies</b> are the register\u2019s \u201cNon-profit body or mutual association\u201d legal status. <b>Registered charities</b> are active based-in charities reporting income, by latest annual income ('+commas(((A.by_segment&&A.by_segment.Charities)||0)-((A.income_bands_ons||[]).reduce(function(a,b){return a+(b||0);},0)))+' charities report none and are not shown).</p>';
     })();
     // digital donut
+    if(A.web_pct==null){ NC(['.j-digmini']); var _dn=S.q('.j-donut'); if(_dn) _dn.innerHTML=''; } else {
     var wp=A.web_pct, r=52, c=2*Math.PI*r, on=c*wp/100;
     S.q('.j-donut').innerHTML='<circle cx="66" cy="66" r="52" fill="none" stroke="'+col.muted+'" stroke-opacity=".25" stroke-width="16"/>'
       +'<circle cx="66" cy="66" r="52" fill="none" stroke="'+S.accFill+'" stroke-width="16" stroke-linecap="round" stroke-dasharray="'+on+' '+c+'" transform="rotate(-90 66 66)"/>'
       +'<text x="66" y="62" text-anchor="middle" font-size="24" font-weight="800" fill="'+S.accInk+'">'+Math.round(wp)+'%</text>'
       +'<text x="66" y="82" text-anchor="middle" font-size="11" fill="'+col.muted+'">have a site</text>';
     S.q('.j-digmini').innerHTML='<div class="r"><span class="k">With a website</span><span>'+commas(A.has_web)+' <em class="pc">· '+pct(A.has_web,A.active)+'</em></span></div><div class="r"><span class="k">No website found</span><span>'+commas(A.active-A.has_web)+' <em class="pc">· '+pct(A.active-A.has_web,A.active)+'</em></span></div>';
+    }
     // projection
+    if(!A.navca){ NC(['.j-proj']); } else {
     var nv=A.navca;
     S.q('.j-proj').innerHTML='<div class="mini" style="margin-top:2px">'
       +'<div class="r"><span class="k">Registered charities (on the register)</span><span>'+commas(nv.registered)+' <em class="pc">· '+pct(nv.registered,nv.total)+'</em></span></div>'
       +'<div class="r"><span class="k">Unregistered community groups (est.)</span><span>~'+commas(nv.community)+' <em class="pc">· '+pct(nv.community,nv.total)+'</em></span></div>'
       +'<div class="r"><span class="k">Social enterprises (est.)</span><span>~'+commas(nv.social)+' <em class="pc">· '+pct(nv.social,nv.total)+'</em></span></div>'
       +'<div class="r" style="border-bottom:none"><span class="k"><b>Estimated whole sector</b></span><span><b>~'+commas(nv.total)+'</b> <em class="pc">· 100%</em></span></div></div>';
+    }
     // top10
+    if(!A.top10){ NC(['.j-top'],'.j-topsub'); } else {
     S.q('.j-topsub').textContent="By latest-year income · "+sLabel;
     var maxI=(A.top10[0]&&A.top10[0].income)||1;
     S.q('.j-top').innerHTML='<thead><tr><th>#</th><th>Organisation</th><th>Authority</th><th></th><th class="n">Income</th></tr></thead><tbody>'
       +A.top10.map(function(o,i){ return '<tr><td>'+(i+1)+'</td><td>'+esc(o.name)+'</td><td>'+esc(o.la.replace("Redcar-and-Cleveland","Redcar & Cleveland"))+'</td>'
         +'<td style="width:110px"><div class="tbar" style="width:'+Math.max(4,100*o.income/maxI)+'%"></div></td><td class="n">'+gbp(o.income)+'</td></tr>'; }).join("")+'</tbody>';
+    }
   }
 
   var TRI_UP='<svg viewBox="0 0 10 10" width="8" height="8" aria-hidden="true"><path d="M5 1.5L9 8.5H1Z"/></svg>';
@@ -476,6 +510,7 @@
     var st=niceStep((b-a)/4); a=Math.max(0,Math.floor(a/st)*st); b=Math.ceil(b/st)*st; if(b<=a)b=a+st;
     return {v0:a,v1:b};
   }
+  var RECON_BOUNDARY=Date.parse('2026-06-01');
   function drawChart(S,hostSel,series,legSel,allSeries,hiddenMap){
     var host=S.q(hostSel), tip=S.tip;
     var cardBg=getComputedStyle((host.closest&&host.closest('.panel'))||host).backgroundColor||'#fff';
@@ -511,6 +546,10 @@
       if(dual) svg+='<text class="axlab ax2" x="'+(W-P.r+7)+'" y="'+(y+3).toFixed(1)+'" text-anchor="start" fill="'+sec[0].color+'">'+commas(Math.round(R.v0+(R.v1-R.v0)*i/4))+'</text>';
     }
     svg+='<line class="axis" x1="'+P.l+'" y1="'+(H-P.b)+'" x2="'+(W-P.r)+'" y2="'+(H-P.b)+'"/>';
+    if(isFinite(RECON_BOUNDARY)&&RECON_BOUNDARY>t0&&RECON_BOUNDARY<t1){ var _bx=X(RECON_BOUNDARY);
+      svg+='<line x1="'+_bx.toFixed(1)+'" y1="'+P.t+'" x2="'+_bx.toFixed(1)+'" y2="'+(H-P.b)+'" stroke="'+S.col.muted+'" stroke-opacity="0.35" stroke-dasharray="3 3"/>';
+      svg+='<text x="'+(_bx-5).toFixed(1)+'" y="'+(P.t+9)+'" text-anchor="end" font-size="9" fill="'+S.col.muted+'">reconstructed</text>';
+      svg+='<text x="'+(_bx+5).toFixed(1)+'" y="'+(P.t+9)+'" text-anchor="start" font-size="9" fill="'+S.col.muted+'">weekly</text>'; }
     var allDates={}; vseries.forEach(function(s){s.pts.forEach(function(p){allDates[p.date]=p.t;});});
     var dk=Object.keys(allDates).sort(function(a,b){return allDates[a]-allDates[b];});
     var lastLX=-1e9, minLGap=52;
