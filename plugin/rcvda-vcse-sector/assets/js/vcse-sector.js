@@ -26,7 +26,8 @@
     'scale':'<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
     'users':'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
     'map-pin':'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
-    'gauge':'<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>'};
+    'gauge':'<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+    'chevron-down':'<path d="m6 9 6 6 6-6"/>'};
   function vicon(n,sz){ return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(VIC[n]||'')+'</svg>'; }
   var LA_INK_LIGHT={"Darlington":"#900030","Hartlepool":"#248000","Middlesbrough":"#ac6300","Redcar-and-Cleveland":"#217887","Stockton-on-Tees":"#1a79bd"};
   var LA_INK_DARK={"Darlington":"#C24A72","Hartlepool":"#5AAE3A","Middlesbrough":"#F2A133","Redcar-and-Cleveland":"#4FA3B2","Stockton-on-Tees":"#5AAEE6"};
@@ -84,11 +85,26 @@
   function snapLabel(d){ var p=d.split('-'); var mo=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+p[1]-1];
     return (['2026-11-24','2026-11-25'].indexOf(d)>=0)?((+p[2])+" "+mo):(mo+" "+p[0]); }
   function isPartialSnap(S,d){ var b=S.AGG&&S.AGG.snapshots&&S.AGG.snapshots[d]; var tv=b&&(b["Tees Valley"]||b.Hartlepool); return !!(tv&&tv._partial); }
-  function buildSnapCtl(S){ var host=S.q('.j-snapctl'); if(!host) return; var ds=snapDatesList(S); if(ds.length<2){ host.innerHTML=''; return; }
-    var sel=selDate(S)||ds[ds.length-1], i=ds.indexOf(sel);
-    var pills=ds.map(function(d){ var on=d===sel, pr=isPartialSnap(S,d); return '<button type="button" class="snapchip'+(on?' is-active':'')+(pr?' is-partial':'')+'" data-d="'+d+'" aria-pressed="'+(on?'true':'false')+'">'+esc(snapLabel(d))+'</button>'; }).join('');
+  function snapMap(S){ var m={}; snapDatesList(S).forEach(function(d){ m[d]=isPartialSnap(S,d); }); return m; }
+  function calYears(S){ var ds=snapDatesList(S), ys=[]; ds.forEach(function(d){ var y=+d.slice(0,4); if(ys.indexOf(y)<0) ys.push(y); }); return ys; }
+  function calLatestInYear(S,y){ var ds=snapDatesList(S).filter(function(d){ return +d.slice(0,4)===y; }); return ds.length?ds[ds.length-1]:null; }
+  function buildCalendar(S){ var host=S.q('.j-snapctl'), labEl=S.q('.j-snaplabel'), wrap=S.q('.j-snapsel'); if(!host) return;
+    var ds=snapDatesList(S); if(ds.length<2){ if(wrap) wrap.style.display='none'; return; }
+    var sel=selDate(S)||ds[ds.length-1]; if(labEl) labEl.textContent=snapLabel(sel);
+    var MAP=snapMap(S), MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+    var sp=sel.split('-'); if(!S.calView) S.calView={y:+sp[0],m:+sp[1]-1};
+    var y=S.calView.y, m=S.calView.m;
+    var yrchips=calYears(S).map(function(yy){ return '<button type="button" class="cal-yr'+(yy===y?' is-active':'')+'" data-y="'+yy+'">'+yy+'</button>'; }).join('');
+    var lead=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7, dim=new Date(Date.UTC(y,m+1,0)).getUTCDate(), cells='', i;
+    for(i=0;i<lead;i++) cells+='<span class="cal-cell cal-pad"></span>';
+    for(var dd=1;dd<=dim;dd++){ var key=y+'-'+('0'+(m+1)).slice(-2)+'-'+('0'+dd).slice(-2); var has=MAP.hasOwnProperty(key), on=(key===sel), pr=MAP[key];
+      cells+= has ? '<button type="button" class="cal-cell cal-has'+(on?' is-active':'')+(pr?' cal-arch':'')+'" data-d="'+key+'"'+(on?' aria-current="date"':'')+'>'+dd+'</button>'
+                  : '<span class="cal-cell cal-off">'+dd+'</span>'; }
     var note=isPartialSnap(S,sel)?'<div class="snapnote">'+vicon('calendar',14)+'<span><b>Archive snapshot</b>, reconstructed from the registers: counts, founding, income, workforce and legal structure (income and workforce from each charity\u2019s latest annual return filed by this date). Only <b>digital presence</b> \u2014 whether a charity had a website then \u2014 isn\u2019t captured this far back; that panel marks itself.</span></div>':'';
-    host.innerHTML='<div class="snaprow"><button type="button" class="snapnav j-snapprev" aria-label="Earlier snapshot"'+(i<=0?' disabled':'')+'>\u2039</button><div class="snapchips">'+pills+'</div><button type="button" class="snapnav j-snapnext" aria-label="Later snapshot"'+(i>=ds.length-1?' disabled':'')+'>\u203a</button></div>'+note;
+    host.innerHTML='<div class="cal-years">'+yrchips+'</div>'
+      +'<div class="cal-head"><button type="button" class="snapnav j-calprev" aria-label="Previous month">\u2039</button><div class="cal-title">'+MN[m]+' '+y+'</div><button type="button" class="snapnav j-calnext" aria-label="Next month">\u203a</button></div>'
+      +'<div class="cal-dow"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>'
+      +'<div class="cal-grid">'+cells+'</div>'+note;
   }
   function markup(title,area){
     return '<div class="wrap">'
@@ -106,9 +122,8 @@
       +'<button type="button" class="borchip" data-value="Middlesbrough" aria-pressed="false" style="--cat:var(--la-middlesbrough,#EF8A00)">Middlesbrough</button>'
       +'<button type="button" class="borchip" data-value="Redcar-and-Cleveland" aria-pressed="false" style="--cat:var(--la-redcar-cleveland,#217887)">Redcar &amp; Cleveland</button>'
       +'<button type="button" class="borchip" data-value="Stockton-on-Tees" aria-pressed="false" style="--cat:var(--la-stockton,#1D8AD7)">Stockton-on-Tees</button>'
+      +'<div class="snapsel j-snapsel"><button type="button" class="snaptoggle j-snaptoggle" aria-haspopup="dialog" aria-expanded="false" title="Browse snapshots">'+vicon('calendar',16)+'<span class="snaptoggle-lab j-snaplabel"></span>'+vicon('chevron-down',14)+'</button><div class="snappop j-snapctl" role="dialog" aria-label="Choose snapshot"></div></div>'
       +'</div></div>'
-      +'<div class="band band--snap"><h3>'+vicon("calendar",20)+'Snapshot Browser</h3><div class="rule"></div></div>'
-      +'<div class="snapctl j-snapctl"></div>'
       +'<div class="band"><h3>'+vicon("gauge",20)+'Headline Figures</h3><div class="rule"></div></div>'
       +'<section class="kpis j-kpis"><div class="loading">Loading the latest snapshot…</div></section>'
 
@@ -175,12 +190,17 @@
       S.range=b.getAttribute('data-r');
       this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); });
       render(S); });
-    S.q('.j-snapctl').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; var ds=snapDatesList(S); var cur=ds.indexOf(selDate(S));
-      if(b.classList.contains('snapchip')) S.sel=b.getAttribute('data-d');
-      else if(b.classList.contains('j-snapprev')){ if(cur>0) S.sel=ds[cur-1]; else return; }
-      else if(b.classList.contains('j-snapnext')){ if(cur<ds.length-1) S.sel=ds[cur+1]; else return; }
-      else return;
-      render(S); });
+    var _sw=S.q('.j-snapsel');
+    function _calClose(){ if(!_sw) return; _sw.classList.remove('is-open'); var t=S.q('.j-snaptoggle'); if(t) t.setAttribute('aria-expanded','false'); }
+    function _calOpen(){ if(!_sw) return; var sp=(selDate(S)||'').split('-'); if(sp.length===3) S.calView={y:+sp[0],m:+sp[1]-1}; buildCalendar(S); _sw.classList.add('is-open'); var t=S.q('.j-snaptoggle'); if(t) t.setAttribute('aria-expanded','true'); }
+    if(S.q('.j-snaptoggle')) S.q('.j-snaptoggle').addEventListener('click',function(e){ e.stopPropagation(); if(_sw&&_sw.classList.contains('is-open')) _calClose(); else _calOpen(); });
+    if(S.q('.j-snapctl')) S.q('.j-snapctl').addEventListener('click',function(e){ e.stopPropagation(); var b=e.target.closest('button'); if(!b) return;
+      if(b.classList.contains('j-calprev')){ S.calView.m--; if(S.calView.m<0){ S.calView.m=11; S.calView.y--; } buildCalendar(S); }
+      else if(b.classList.contains('j-calnext')){ S.calView.m++; if(S.calView.m>11){ S.calView.m=0; S.calView.y++; } buildCalendar(S); }
+      else if(b.classList.contains('cal-yr')){ var yy=+b.getAttribute('data-y'); var tgt=calLatestInYear(S,yy); if(tgt){ var tp=tgt.split('-'); S.calView={y:+tp[0],m:+tp[1]-1}; } buildCalendar(S); }
+      else if(b.hasAttribute('data-d')){ S.sel=b.getAttribute('data-d'); _calClose(); render(S); } });
+    document.addEventListener('click',function(e){ if(_sw&&_sw.classList.contains('is-open')&&!_sw.contains(e.target)) _calClose(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') _calClose(); });
   }
   function parseSpine(t){
     return parseCSV(t).filter(function(r){ return r.definition==="based-in" && SEGMENTS.indexOf(r.segment)>=0 && LA_TOKEN[r.borough]; })
@@ -246,7 +266,7 @@
     return S.DATA.filter(function(r){return r.bor===scope&&r.seg===seg;}).map(function(r){return {t:r.t,date:r.date,v:r.active,partial:false};}).sort(function(a,b){return a.t-b.t;});
   }
 
-  function render(S){ _GL=(S.GLOSS||null); buildGloss(S); buildSnapCtl(S); if(S.q('.j-snap')) S.q('.j-snap').textContent=fmtDate(selDate(S));
+  function render(S){ _GL=(S.GLOSS||null); buildGloss(S); buildCalendar(S); if(S.q('.j-snap')) S.q('.j-snap').textContent=fmtDate(selDate(S));
     var col=colours(S.root); S.col=col;
     var measure=S.q('.j-seg').value, scope=S.q('.j-bor').value;
     computeWindow(S);

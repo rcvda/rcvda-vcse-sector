@@ -2,7 +2,7 @@
 Contributors: RCVDA
 Requires at least: 6.0
 Tested up to: 6.6
-Stable tag: 0.5.36
+Stable tag: 0.5.37
 License: GPLv2 or later
 
 "State of the Sector" — a living, weekly-updated dashboard of the registered VCSE sector size across the five Tees Valley authorities.
@@ -27,6 +27,9 @@ estate-wide and tracks dark mode). No external JavaScript libraries are used.
 [rcvda_vcse_sector title="State of the Sector"]  — override the heading
 
 == Changelog ==
+
+= 0.5.37 =
+Snapshot Browser restyled as a collapsed calendar picker: a small date button sits on the far right of the authority filter row and opens a month-grid date-picker on click, instead of the always-visible pill band. Year chips (2019/2022/2024/2026) jump across the timeline, month arrows step through, captured snapshot dates are highlighted and selectable (dashed = reconstructed archive anchors), and all other dates are disabled. Picking a date re-renders the whole dashboard as at that capture; the archive-reconstruction note shows inside the picker.
 
 = 0.5.36 =
 Glossary tooltips in the Sector-by-Type labels no longer clipped: the bar-row label cell lets the hover popover overflow when it carries a glossary term.
