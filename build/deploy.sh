@@ -25,7 +25,7 @@ fi
 
 ZIP="$ROOT/dist/rcvda-vcse-sector.zip"
 [ -f "$ZIP" ] || { echo "ERROR: $ZIP not built"; exit 1; }
-cat "$ZIP" | ssh "$SSH_ID" 'cat > /tmp/rcvda-vcse-sector.zip'
-ssh "$SSH_ID" 'wp --skip-plugins=jetpack --skip-themes plugin install /tmp/rcvda-vcse-sector.zip --force && wp --skip-plugins=jetpack --skip-themes cache flush'
+scp -O "$ZIP" "$SSH_ID:/tmp/rcvda-vcse-sector.zip"
+ssh "$SSH_ID" 'PD="$(wp --skip-plugins=jetpack --skip-themes eval "echo WP_PLUGIN_DIR;" 2>/dev/null)"; cd "$PD" && unzip -oq /tmp/rcvda-vcse-sector.zip && cd rcvda-vcse-sector && find . -type d -exec chmod 755 {} + && find . -type f -exec chmod 644 {} + && wp --skip-plugins=jetpack --skip-themes cache flush'
 
 echo "Deployed v$VER to the live site."
