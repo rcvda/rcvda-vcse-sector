@@ -407,7 +407,7 @@
       var CS=SE.cic_structure||{}, T=SE.society_types||{};
       S.q('.j-segrp').innerHTML=
         grpHTML("Community Interest Companies",cic,cic+soc,col.seg.CICs,'cic',[["Limited by Guarantee",CS.guarantee||0],["Limited by Shares",CS.shares||0],["Converted / Closed at Companies House",CS.converted||0],["Not Yet Checked",CS.unknown||0]],"Shares / Guarantee Split Not Yet Available")
-       +grpHTML("Registered Societies",soc,cic+soc,col.seg.Societies,'soc',[["Community Benefit Societies",T.community_benefit||0],["Co-operative Societies",T.co_operative||0],["Credit Unions",T.credit_union||0],["Working Men\u2019s Clubs",T.working_mens_club||0],["Friendly Societies",T.friendly_society||0],["Other Registered Societies",T.other||0]],"Society Sub-types Appear from the Next Snapshot");
+       +grpHTML("Registered Societies",soc,cic+soc,col.seg.Societies,'soc',[["Co-operative Societies",T.co_operative||0],["Community Benefit Societies",T.community_benefit||0],["Credit Unions",T.credit_union||0],["Working Men\u2019s Clubs & Friendly Societies",T.friendly_club||0],["Building Societies",T.building_society||0],["Registered Society \u2014 basis not recorded",T.basis_not_recorded||0]],"Not captured for this snapshot");
     })();
     // legal
     if(!A.legal){ NC(['.j-legalsplit','.j-legalgrp'],'.j-legalsub'); } else {
