@@ -1,9 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Usage: deploy.sh [commit message] [site slug]
+#   site slug defaults to DEFAULT_SITE; targets are defined in the untracked build/deploy.local.sh.
+
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PLUG="$ROOT/plugin/rcvda-vcse-sector"
-SSH_ID="user@ssh.example.com"
+CONF="$ROOT/build/deploy.local.sh"
+[ -f "$CONF" ] || { echo "ERROR: missing $CONF (holds the site->SSH map; keep it untracked)"; exit 1; }
+. "$CONF"
+SITE="${2:-$DEFAULT_SITE}"
+SSH_ID="$(site_ssh "$SITE")" || { echo "Unknown site: $SITE"; exit 1; }
 
 VER="$(sed -nE "s/.*RCVDA_VCSE_SECTOR_VER', '([0-9.]+)'.*/\1/p" "$PLUG/rcvda-vcse-sector.php")"
 [ -n "$VER" ] || { echo "ERROR: could not read RCVDA_VCSE_SECTOR_VER from the plugin php"; exit 1; }
