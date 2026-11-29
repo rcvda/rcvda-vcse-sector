@@ -2,7 +2,7 @@
 Contributors: RCVDA
 Requires at least: 6.0
 Tested up to: 6.6
-Stable tag: 0.5.38
+Stable tag: 0.5.39
 License: GPLv2 or later
 
 "State of the Sector" — a living, weekly-updated dashboard of the registered VCSE sector size across the five Tees Valley authorities.
@@ -27,6 +27,9 @@ estate-wide and tracks dark mode). No external JavaScript libraries are used.
 [rcvda_vcse_sector title="State of the Sector"]  — override the heading
 
 == Changelog ==
+
+= 0.5.39 =
+The "NAVCA model" reference in the whole-sector footnote now links to NAVCA's published evidence base (Understanding the VCSE sector: a shared language for thriving communities).
 
 = 0.5.38 =
 Maintenance release; no functional change from 0.5.37.
