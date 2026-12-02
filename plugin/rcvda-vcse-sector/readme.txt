@@ -28,6 +28,9 @@ estate-wide and tracks dark mode). No external JavaScript libraries are used.
 
 == Changelog ==
 
+= 0.5.41 =
+Opening title: the masthead now describes the registered Voluntary, Community and Social-Enterprise (VCSE) sector (was VCFSE) — "Faith" removed from the lede and the eyebrow for the moment, as agreed with TVCA. Masthead text only; no data, runner or behaviour change.
+
 = 0.5.40 =
 Registered-society breakdown reclassified from the FCA Mutuals Public Register: societies are now shown by registering Act and, within the Co-operative and Community Benefit Societies Act 2014, by their co-operative vs community-benefit basis (Co-operative, Community Benefit, Credit Unions, Working Men's Clubs & Friendly Societies, Building Societies). The former catch-all "Other Registered Societies" is gone; a small "basis not recorded" line remains only for deregistered societies in the earliest snapshots. The weekly runner now classifies from the register (fca_society_types.json cache) rather than Find That Charity.
 
