@@ -28,6 +28,9 @@ estate-wide and tracks dark mode). No external JavaScript libraries are used.
 
 == Changelog ==
 
+= 0.5.43 =
+Latest Snapshot panel: when you step back through the snapshots the panel title now shows that snapshot’s date (e.g. “Snapshot · 8 September 2026”); the newest still reads “Latest Snapshot”. The date no longer doubles up in the subtitle.
+
 = 0.5.42 =
 "VCSE" is now used across the dashboard labels (over-time and by-authority chart titles, the headline/measure labels) to match the opening title; the visible sector name drops "Faith" for the moment, as agreed with TVCA (the glossary term is unchanged). Sector Size Over Time now opens on the full "All" range rather than the last 3 months, so the whole series shows by default. The Latest Snapshot panel gains its own back/forward arrows — it opens on the newest capture and steps independently through the seven snapshots, without moving the rest of the dashboard. Fix: the Active Sector by Type glossary roll-overs were being clipped by the label cell again; the label now lets the hover card overflow when it carries a glossary term.
 

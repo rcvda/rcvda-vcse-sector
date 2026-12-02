@@ -514,10 +514,11 @@
     if(S.mxSel==null || !ds.some(function(d){return d.date===S.mxSel;})) S.mxSel=(ds.length?ds[ds.length-1].date:null);
     var L=S.mxSel, idx=-1; for(var _mi=0;_mi<ds.length;_mi++){ if(ds[_mi].date===L){ idx=_mi; break; } }
     var prev=(idx>0)?ds[idx-1].date:null;
-    var _mt=S.q('.j-mxtitle'); if(_mt) _mt.textContent=(idx===ds.length-1)?"Latest Snapshot":"Snapshot";
+    var isLatest=(idx===ds.length-1);
+    var _mt=S.q('.j-mxtitle'); if(_mt) _mt.textContent=isLatest?"Latest Snapshot":("Snapshot · "+fmtDate(L));
     var _mp=S.q('.j-mxprev'); if(_mp) _mp.disabled=(idx<=0);
     var _mn=S.q('.j-mxnext'); if(_mn) _mn.disabled=(idx>=ds.length-1);
-    S.q('.j-mxsub').textContent="Active based-in organisations · "+fmtDate(L);
+    S.q('.j-mxsub').textContent="Active based-in organisations"+(isLatest?(" · "+fmtDate(L)):"");
     function at(bor,seg,date){ if(date==null) return null; for(var i=0;i<S.DATA.length;i++){ var r=S.DATA[i]; if(r.bor===bor&&r.seg===seg&&r.date===date) return r.active; } return null; }
     function delta(now,was){ if(now==null||was==null) return '<span class="dlt"></span>'; var d=now-was, tt=' title="'+(d>0?'+'+d:d)+' since '+esc(fmtShort(prev))+'"'; if(d>0) return '<span class="dlt up"'+tt+'>'+TRI_UP+'</span>'; if(d<0) return '<span class="dlt dn"'+tt+'>'+TRI_DN+'</span>'; return '<span class="dlt st" title="no change">–</span>'; }
     var head="<thead><tr><th>Authority</th>"+SEGMENTS.map(function(s){return "<th>"+(s==="Charities"?"Char.":s)+"</th>";}).join("")+"<th>Total</th></tr></thead>";
