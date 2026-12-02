@@ -28,6 +28,10 @@ estate-wide and tracks dark mode). No external JavaScript libraries are used.
 
 == Changelog ==
 
+= 0.5.44 =
+* Registered-charities KPI cards: when a borough is selected, the card is now filled with the borough colour and ringed in the charity blue (inverts the previous indigo fill + borough outline).
+
+
 = 0.5.43 =
 Latest Snapshot panel: when you step back through the snapshots the panel title now shows that snapshot’s date (e.g. “Snapshot · 8 September 2026”); the newest still reads “Latest Snapshot”. The date no longer doubles up in the subtitle.
 
