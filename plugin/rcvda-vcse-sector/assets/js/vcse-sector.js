@@ -128,10 +128,10 @@
       +'<section class="kpis j-kpis"><div class="loading">Loading the latest snapshot…</div></section>'
 
       +'<div class="band"><h3>'+vicon("trending-up",20)+'Sector Size Over Time</h3><div class="rule"></div></div>'
-      +'<div class="trendctl rangebox"><div class="rangehead"><label>Range</label><span class="rangebar j-range" role="group" aria-label="Trend time range"><button type="button" data-r="fit" class="on">3 mths</button><button type="button" data-r="12m">12 mths</button><button type="button" data-r="all">All</button></span><span class="rangeout j-rangeout"></span></div><div class="rangeline j-rangeline"></div></div>'
-      +'<section class="grid"><div class="panel col-7"><div class="panel-head"><h2 class="j-c2t">Active VCFSE Over Time</h2><div class="sub">Based-in, active · total and four segments</div></div><div class="j-chart2"></div><div class="legend j-leg2"></div></div>'
-      +'<div class="panel col-5 panel--noscope"><div class="panel-head"><h2>Latest Snapshot</h2><div class="sub j-mxsub">Active based-in organisations</div></div><table class="matrix j-matrix"></table></div></section>'
-      +'<section class="grid"><div class="panel col-12"><div class="panel-head"><h2 class="j-c1t">Active VCFSE Organisations by Authority</h2><div class="sub j-c1sub">Based-in, active · one line per authority</div></div><div class="trendctl trendctl--inpanel"><label>Measure</label><input type="hidden" class="j-seg" value="ALL"><div class="segchips" role="group" aria-label="Measure"><button type="button" class="borchip is-active" data-value="ALL" aria-pressed="true" style="--cat:var(--tv-navy,#2A3B72)">All VCFSE</button><button type="button" class="borchip" data-value="Charities" aria-pressed="false" style="--cat:var(--c-charity,#211D47)">Registered Charities</button><button type="button" class="borchip" data-value="CICs" aria-pressed="false" style="--cat:var(--c-cic,#E52D13)">CICs</button><button type="button" class="borchip" data-value="Societies" aria-pressed="false" style="--cat:var(--c-society,#6C1D45)">Registered Societies</button><button type="button" class="borchip" data-value="CASCs" aria-pressed="false" style="--cat:var(--c-casc,#0E8A4F)">CASCs</button></div><span class="tag j-scope"></span></div><div class="j-chart1"><div class="loading">Loading…</div></div><div class="legend j-leg1"></div></div></section>'
+      +'<div class="trendctl rangebox"><div class="rangehead"><label>Range</label><span class="rangebar j-range" role="group" aria-label="Trend time range"><button type="button" data-r="fit">3 mths</button><button type="button" data-r="12m">12 mths</button><button type="button" data-r="all" class="on">All</button></span><span class="rangeout j-rangeout"></span></div><div class="rangeline j-rangeline"></div></div>'
+      +'<section class="grid"><div class="panel col-7"><div class="panel-head"><h2 class="j-c2t">Active VCSE Over Time</h2><div class="sub">Based-in, active · total and four segments</div></div><div class="j-chart2"></div><div class="legend j-leg2"></div></div>'
+      +'<div class="panel col-5 panel--noscope"><div class="panel-head"><div class="mxhead"><h2 class="j-mxtitle">Latest Snapshot</h2><span class="mxnav"><button type="button" class="snapnav j-mxprev" aria-label="Earlier snapshot">‹</button><button type="button" class="snapnav j-mxnext" aria-label="Later snapshot">›</button></span></div><div class="sub j-mxsub">Active based-in organisations</div></div><table class="matrix j-matrix"></table></div></section>'
+      +'<section class="grid"><div class="panel col-12"><div class="panel-head"><h2 class="j-c1t">Active VCSE Organisations by Authority</h2><div class="sub j-c1sub">Based-in, active · one line per authority</div></div><div class="trendctl trendctl--inpanel"><label>Measure</label><input type="hidden" class="j-seg" value="ALL"><div class="segchips" role="group" aria-label="Measure"><button type="button" class="borchip is-active" data-value="ALL" aria-pressed="true" style="--cat:var(--tv-navy,#2A3B72)">All VCSE</button><button type="button" class="borchip" data-value="Charities" aria-pressed="false" style="--cat:var(--c-charity,#211D47)">Registered Charities</button><button type="button" class="borchip" data-value="CICs" aria-pressed="false" style="--cat:var(--c-cic,#E52D13)">CICs</button><button type="button" class="borchip" data-value="Societies" aria-pressed="false" style="--cat:var(--c-society,#6C1D45)">Registered Societies</button><button type="button" class="borchip" data-value="CASCs" aria-pressed="false" style="--cat:var(--c-casc,#0E8A4F)">CASCs</button></div><span class="tag j-scope"></span></div><div class="j-chart1"><div class="loading">Loading…</div></div><div class="legend j-leg1"></div></div></section>'
 
       +'<div class="band"><h3>'+vicon("chart-pie",20)+'The Sector by Type</h3><div class="rule"></div></div>'
       +'<section class="grid"><div class="panel col-6"><div class="panel-head"><h2>Active Sector by Type</h2><div class="sub j-typesub"></div></div><div class="bars j-type"></div></div>'
@@ -168,7 +168,7 @@
     var GSRC=root.getAttribute('data-gloss-src')||'', GFB=root.getAttribute('data-gloss-fallback')||'';
     var TITLE=root.getAttribute('data-title')||'State of the Sector', AREA=root.getAttribute('data-area')||'Tees Valley';
     root.innerHTML=markup(TITLE,AREA);
-    var S={ root:root, tip:tip, DATA:[], AGG:null, GLOSS:null, hidden1:{}, hidden2:{}, range:'fit' };
+    var S={ root:root, tip:tip, DATA:[], AGG:null, GLOSS:null, hidden1:{}, hidden2:{}, range:'all' };
     S.q=function(c){ return root.querySelector(c); };
     var spineChain=[]; if(SRC)spineChain.push(SRC); if(FB&&FB!==SRC)spineChain.push(FB);
     var aggChain=[]; if(ASRC)aggChain.push(ASRC); if(AFB&&AFB!==ASRC)aggChain.push(AFB);
@@ -199,6 +199,9 @@
       else if(b.classList.contains('j-calnext')){ S.calView.m++; if(S.calView.m>11){ S.calView.m=0; S.calView.y++; } buildCalendar(S); }
       else if(b.classList.contains('cal-yr')){ var yy=+b.getAttribute('data-y'); var tgt=calLatestInYear(S,yy); if(tgt){ var tp=tgt.split('-'); S.calView={y:+tp[0],m:+tp[1]-1}; } buildCalendar(S); }
       else if(b.hasAttribute('data-d')){ S.sel=b.getAttribute('data-d'); _calClose(); render(S); } });
+    function _mxStep(dir){ var dd=spineDates(S), i=-1; for(var k=0;k<dd.length;k++){ if(dd[k].date===S.mxSel){ i=k; break; } } if(i<0) i=dd.length-1; var j=i+dir; if(j>=0&&j<dd.length){ S.mxSel=dd[j].date; renderMatrix(S); } }
+    if(S.q('.j-mxprev')) S.q('.j-mxprev').addEventListener('click',function(e){ e.stopPropagation(); _mxStep(-1); });
+    if(S.q('.j-mxnext')) S.q('.j-mxnext').addEventListener('click',function(e){ e.stopPropagation(); _mxStep(1); });
     document.addEventListener('click',function(e){ if(_sw&&_sw.classList.contains('is-open')&&!_sw.contains(e.target)) _calClose(); });
     document.addEventListener('keydown',function(e){ if(e.key==='Escape') _calClose(); });
   }
@@ -282,23 +285,23 @@
         if(!tag){ if(ex) ex.remove(); p.classList.remove('has-scopetag'); return; }
         if(ex){ ex.outerHTML=tag; } else { p.insertAdjacentHTML('afterbegin', tag); } p.classList.add('has-scopetag'); }); })();
     var sLabel=scope==="TV"?"Tees Valley":(BORO.filter(function(b){return b[0]===scope;})[0]||["",scope])[1];
-    S.q('.j-scope').innerHTML="Showing <b>"+esc(measure==="ALL"?"All VCFSE":measure)+"</b> · "+esc(sLabel);
+    S.q('.j-scope').innerHTML="Showing <b>"+esc(measure==="ALL"?"All VCSE":measure)+"</b> · "+esc(sLabel);
     var A=scopeAgg(S,scope);
     renderKPIs(S,A,sLabel);
     // trends
     if(S.DATA.length){
       var series1=BORO.map(function(b){ return {key:b[0],name:b[1],color:col.bor[b[0]],pts:boroughSeries(S,b[0],measure)}; });
       if(scope==="TV"){
-        S.q('.j-c1t').textContent=(measure==="ALL"?"Active VCFSE Organisations":("Active "+segLabel(measure)))+" by Authority";
+        S.q('.j-c1t').textContent=(measure==="ALL"?"Active VCSE Organisations":("Active "+segLabel(measure)))+" by Authority";
         S.q('.j-c1sub').textContent="Based-in, active \u00b7 one line per authority";
       } else {
-        S.q('.j-c1t').textContent=(measure==="ALL"?"Active VCFSE Organisations":("Active "+segLabel(measure)))+" in "+sLabel;
+        S.q('.j-c1t').textContent=(measure==="ALL"?"Active VCSE Organisations":("Active "+segLabel(measure)))+" in "+sLabel;
         S.q('.j-c1sub').textContent="Based-in, active \u00b7 "+sLabel+" shown \u2014 tap another authority to compare";
       }
       drawChart(S,'.j-chart1',series1.filter(function(s){return !S.hidden1[s.key]&&s.pts.length;}),'.j-leg1',series1,S.hidden1);
-      var series2=[{key:"TOTAL",name:"Total VCFSE",color:col.tv,pts:(scope==="TV"?tvSeries(S,"ALL"):boroughSeries(S,scope,"ALL")),dashed:true}];
+      var series2=[{key:"TOTAL",name:"Total VCSE",color:col.tv,pts:(scope==="TV"?tvSeries(S,"ALL"):boroughSeries(S,scope,"ALL")),dashed:true}];
       SEGMENTS.forEach(function(s){ series2.push({key:s,name:segLabel(s),color:col.seg[s],pts:segmentSeries(S,scope,s)}); });
-      S.q('.j-c2t').textContent="Active VCFSE Over Time — "+sLabel;
+      S.q('.j-c2t').textContent="Active VCSE Over Time — "+sLabel;
       drawChart(S,'.j-chart2',series2.filter(function(s){return !S.hidden2[s.key]&&s.pts.length;}),'.j-leg2',series2,S.hidden2);
       renderMatrix(S);
     }
@@ -371,7 +374,7 @@
       wfTile(S,A,"volunteers","Volunteers")
     ];
     box.innerHTML='<div class="kpiblock">'+allTiles.map(function(it){return tile(it,'g-all');}).join('')+charTiles.map(function(it){return tile(it,'g-char');}).join('')+'</div>'
-      +'<div class="kheads"><div class="ghead ghead-all"><span class="sw sw-all"></span>All VCFSE · whole registered sector</div><div class="ghead ghead-char"><span class="sw sw-char"></span>Registered charities only</div></div>'
+      +'<div class="kheads"><div class="ghead ghead-all"><span class="sw sw-all"></span>All VCSE · whole registered sector</div><div class="ghead ghead-char"><span class="sw sw-char"></span>Registered charities only</div></div>'
       +'<div class="kfoots"><p class="kfoot kfoot-all"><b>Whole sector count</b> includes unregistered organisations projected through the <a href="https://www.navca.org.uk/news/understanding-the-vcse-sector-a-shared-language-for-thriving-communities" target="_blank" rel="noopener">NAVCA model</a>.</p><p class="kfoot kfoot-char"><b>Income and workforce figures cover Registered Charities only.</b> CICs, Registered Societies and CASCs don’t file income or staffing through their registers, so the sector’s true turnover and workforce are higher than shown. Employees and volunteers are summed from each charity’s latest annual return, where reported.</p></div>';
   }
 
@@ -507,9 +510,14 @@
   var TRI_UP='<svg viewBox="0 0 10 10" width="8" height="8" aria-hidden="true"><path d="M5 1.5L9 8.5H1Z"/></svg>';
   var TRI_DN='<svg viewBox="0 0 10 10" width="8" height="8" aria-hidden="true"><path d="M5 8.5L9 1.5H1Z"/></svg>';
   function renderMatrix(S){
-    var L=latestDate(S), t=S.q('.j-matrix');
+    var t=S.q('.j-matrix'), ds=spineDates(S);
+    if(S.mxSel==null || !ds.some(function(d){return d.date===S.mxSel;})) S.mxSel=(ds.length?ds[ds.length-1].date:null);
+    var L=S.mxSel, idx=-1; for(var _mi=0;_mi<ds.length;_mi++){ if(ds[_mi].date===L){ idx=_mi; break; } }
+    var prev=(idx>0)?ds[idx-1].date:null;
+    var _mt=S.q('.j-mxtitle'); if(_mt) _mt.textContent=(idx===ds.length-1)?"Latest Snapshot":"Snapshot";
+    var _mp=S.q('.j-mxprev'); if(_mp) _mp.disabled=(idx<=0);
+    var _mn=S.q('.j-mxnext'); if(_mn) _mn.disabled=(idx>=ds.length-1);
     S.q('.j-mxsub').textContent="Active based-in organisations · "+fmtDate(L);
-    var ds=spineDates(S), prev=(ds.length>=2)?ds[ds.length-2].date:null;
     function at(bor,seg,date){ if(date==null) return null; for(var i=0;i<S.DATA.length;i++){ var r=S.DATA[i]; if(r.bor===bor&&r.seg===seg&&r.date===date) return r.active; } return null; }
     function delta(now,was){ if(now==null||was==null) return '<span class="dlt"></span>'; var d=now-was, tt=' title="'+(d>0?'+'+d:d)+' since '+esc(fmtShort(prev))+'"'; if(d>0) return '<span class="dlt up"'+tt+'>'+TRI_UP+'</span>'; if(d<0) return '<span class="dlt dn"'+tt+'>'+TRI_DN+'</span>'; return '<span class="dlt st" title="no change">–</span>'; }
     var head="<thead><tr><th>Authority</th>"+SEGMENTS.map(function(s){return "<th>"+(s==="Charities"?"Char.":s)+"</th>";}).join("")+"<th>Total</th></tr></thead>";

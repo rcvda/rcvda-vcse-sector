@@ -28,6 +28,9 @@ estate-wide and tracks dark mode). No external JavaScript libraries are used.
 
 == Changelog ==
 
+= 0.5.42 =
+"VCSE" is now used across the dashboard labels (over-time and by-authority chart titles, the headline/measure labels) to match the opening title; the visible sector name drops "Faith" for the moment, as agreed with TVCA (the glossary term is unchanged). Sector Size Over Time now opens on the full "All" range rather than the last 3 months, so the whole series shows by default. The Latest Snapshot panel gains its own back/forward arrows — it opens on the newest capture and steps independently through the seven snapshots, without moving the rest of the dashboard. Fix: the Active Sector by Type glossary roll-overs were being clipped by the label cell again; the label now lets the hover card overflow when it carries a glossary term.
+
 = 0.5.41 =
 Opening title: the masthead now describes the registered Voluntary, Community and Social-Enterprise (VCSE) sector (was VCFSE) — "Faith" removed from the lede and the eyebrow for the moment, as agreed with TVCA. Masthead text only; no data, runner or behaviour change.
 
