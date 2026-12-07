@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       RCVDA VCSE Sector
  * Description:       "State of the Sector" living dashboard. Renders the Tees Valley registered-VCSE sector as a weekly-updated time series plus detailed current-snapshot analytics (by type, legal structure, decade founded, income/turnover, size, concentration, digital, projection, ten largest) via the [rcvda_vcse_sector] shortcode — read live from the public open-data repo over the jsDelivr CDN, with automatic fallback to a bundled copy. Headline measure is based-in (registered office in the borough). Data lives in rcvda/tees-valley-vcse-sector.
- * Version:           0.5.44
+ * Version:           0.5.45
  * Author:            RCVDA
  * License:           GPL-2.0-or-later
  * Text Domain:       rcvda-vcse-sector
@@ -90,7 +90,7 @@ add_action( 'init', 'rcvda_vcse_sector_register_assets' );
  *          copies bundled inside the plugin if the CDN is unreachable. "bundled":
  *          use only the bundled copies — self-contained, zero external request.
  * ref    — git branch or release tag for live data (default: filterable "main").
- * title  — heading shown in the dashboard masthead (default "State of the Sector").
+ * title  — heading shown in the dashboard masthead (default "State of the Sector"; "none" suppresses the masthead heading).
  */
 function rcvda_vcse_sector_shortcode( $atts ) {
 	$atts = shortcode_atts(
@@ -130,7 +130,9 @@ function rcvda_vcse_sector_shortcode( $atts ) {
 	}
 
 	$title = $atts['title'];
-	if ( '' === $title ) {
+	if ( 'none' === strtolower( trim( $title ) ) ) {
+		$title = '';
+	} elseif ( '' === $title ) {
 		$title = 'State of the Sector';
 	}
 	$area = ( $set && isset( $set['label'] ) ) ? $set['label'] : 'Tees Valley';

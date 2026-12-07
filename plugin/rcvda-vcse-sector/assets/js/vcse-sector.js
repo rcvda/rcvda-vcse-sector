@@ -108,7 +108,7 @@
   }
   function markup(title,area){
     return '<div class="wrap">'
-      +'<header class="masthead"><div><div class="eyebrow">'+esc(area)+' · Registered VCSE Sector · Living time series</div><h1>'+esc(title)+'</h1></div>'
+      +'<header class="masthead"><div><div class="eyebrow">'+esc(area)+' · Registered VCSE Sector · Living time series</div>'+(title?'<h1>'+esc(title)+'</h1>':'')+'</div>'
       +'<div class="meta">Snapshot <b class="j-snap">—</b><br>Updated weekly · Source: Find That Charity</div>'
       +'<p class="lede"><b>State of the Sector</b> is a timed series produced by Redcar and Cleveland Voluntary Development Agency (RCVDA) that records the registered <b>Voluntary, Community and Social-Enterprise</b> (VCSE) sector <b>based-in and trading from</b> the <b>five Tees Valley Authorities</b>. It brings together <b>Registered Charities</b> – including Charitable Incorporated Organisations (CIOs); <b>Social Enterprises</b> – including Community Interest Companies (CICs), Registered Friendly Societies and Mutuals; and <b>Community Amateur Sports Clubs</b> (CASCs).</p></header>'
       +'<div class="note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
@@ -166,7 +166,7 @@
     var SRC=root.getAttribute('data-src')||'', FB=root.getAttribute('data-fallback')||'';
     var ASRC=root.getAttribute('data-agg-src')||'', AFB=root.getAttribute('data-agg-fallback')||'';
     var GSRC=root.getAttribute('data-gloss-src')||'', GFB=root.getAttribute('data-gloss-fallback')||'';
-    var TITLE=root.getAttribute('data-title')||'State of the Sector', AREA=root.getAttribute('data-area')||'Tees Valley';
+    var TITLE=root.getAttribute('data-title'); if(TITLE===null)TITLE='State of the Sector'; var AREA=root.getAttribute('data-area')||'Tees Valley';
     root.innerHTML=markup(TITLE,AREA);
     var S={ root:root, tip:tip, DATA:[], AGG:null, GLOSS:null, hidden1:{}, hidden2:{}, range:'all' };
     S.q=function(c){ return root.querySelector(c); };

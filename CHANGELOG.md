@@ -2,6 +2,10 @@
 
 All notable changes to this plugin, most recent first. Format: `## YYYY-MM-DD — vX.Y.Z — description`.
 
+## 2026-12-07 — v0.5.45 — Suppressible masthead heading
+
+- The `[rcvda_vcse_sector]` shortcode now accepts `title="none"` to render the dashboard without its masthead `<h1>` (eyebrow, lede and meta kept), for pages that already carry the heading as the page title — avoids a duplicate "State of the Sector" H1. Default and custom `title=` behaviour unchanged.
+
 ## 2026-11-28 — v0.5.34 — Trend range: Recent now 3 months
 
 - The "Sector Size Over Time" default range button now spans the last 3 months (was ~18 months) and is labelled "3 mths"; "12 mths" and "All" unchanged.
