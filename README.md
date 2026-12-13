@@ -33,4 +33,4 @@ Until Git Updater is wired up estate-wide, install by uploading `dist/rcvda-vcse
 
 ## Licence
 
-Code: GPL-2.0-or-later. Data: CC BY-NC-SA 4.0 © RCVDA; underlying register data under OGL v3.0.
+Code: MIT. Data: CC BY-NC-SA 4.0 © RCVDA; underlying register data under OGL v3.0.

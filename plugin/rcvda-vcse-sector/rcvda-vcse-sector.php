@@ -4,7 +4,7 @@
  * Description:       "State of the Sector" living dashboard. Renders the Tees Valley registered-VCSE sector as a weekly-updated time series plus detailed current-snapshot analytics (by type, legal structure, decade founded, income/turnover, size, concentration, digital, projection, ten largest) via the [rcvda_vcse_sector] shortcode — read live from the public open-data repo over the jsDelivr CDN, with automatic fallback to a bundled copy. Headline measure is based-in (registered office in the borough). Data lives in rcvda/tees-valley-vcse-sector.
  * Version:           0.5.45
  * Author:            RCVDA
- * License:           GPL-2.0-or-later
+ * License:           MIT
  * Text Domain:       rcvda-vcse-sector
  * Update URI:        https://github.com/rcvda/rcvda-vcse-sector
  * Primary Branch:    main
