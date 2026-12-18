@@ -2,6 +2,12 @@
 
 All notable changes to this plugin, most recent first. Format: `## YYYY-MM-DD — vX.Y.Z — description`.
 
+## 2026-12-18 — v0.5.46 — Refresh bundled fallback data
+
+- The bundled fallback copies (`assets/data/tees-valley-vcse-aggregates.json`, `tees-valley-vcse-timeseries.csv`) are refreshed to the current open-data: the CIC legal-form split now present across the full series (including the reconstructed historical anchors), the weekly captures through 2026-12-14, and the broken 2026-11-30 partial capture removed. Live reads over jsDelivr were already current; this brings the offline fallback into line.
+- Also aligns the lagging `RCVDA_VCSE_SECTOR_VER` constant (was 0.5.44) and the readme Stable tag (was 0.5.40) to the release version.
+- Data/packaging only; no dashboard or runtime change.
+
 ## 2026-12-07 — v0.5.45 — Suppressible masthead heading
 
 - The `[rcvda_vcse_sector]` shortcode now accepts `title="none"` to render the dashboard without its masthead `<h1>` (eyebrow, lede and meta kept), for pages that already carry the heading as the page title — avoids a duplicate "State of the Sector" H1. Default and custom `title=` behaviour unchanged.

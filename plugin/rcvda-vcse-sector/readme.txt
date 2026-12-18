@@ -2,7 +2,7 @@
 Contributors: RCVDA
 Requires at least: 6.0
 Tested up to: 6.6
-Stable tag: 0.5.40
+Stable tag: 0.5.46
 License: MIT
 
 "State of the Sector" — a living, weekly-updated dashboard of the registered VCSE sector size across the five Tees Valley authorities.
@@ -27,6 +27,10 @@ estate-wide and tracks dark mode). No external JavaScript libraries are used.
 [rcvda_vcse_sector title="State of the Sector"]  — override the heading
 
 == Changelog ==
+
+= 0.5.46 =
+* Bundled fallback data refreshed to current open-data: CIC legal-form split now across the full series (incl. reconstructed historical anchors), weekly captures through 2026-12-14, and the broken 2026-11-30 partial capture removed. Live jsDelivr reads were already current; this brings the offline fallback into line. Aligns the lagging version constant and Stable tag.
+
 
 = 0.5.44 =
 * Registered-charities KPI cards: when a borough is selected, the card is now filled with the borough colour and ringed in the charity blue (inverts the previous indigo fill + borough outline).
