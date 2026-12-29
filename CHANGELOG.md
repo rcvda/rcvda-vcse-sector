@@ -2,6 +2,10 @@
 
 All notable changes to this plugin, most recent first. Format: `## YYYY-MM-DD — vX.Y.Z — description`.
 
+## 2026-12-29 — v0.5.48 — Read shared organisation-type colour tokens
+
+- The VCFSE organisation-type fills and sub-type shades now read the shared `--ot-*` tokens emitted by rcvda-core (`inc/orgtype-colours.php`) instead of hard-coding the hex, with the former values kept as CSS fallbacks. No visible change — the organisation-type colours now have one source of truth across the estate, in light and dark mode. Needs rcvda-core v0.122.0+ for the tokens; falls back to the bundled values otherwise.
+
 ## 2026-12-29 — v0.5.47 — VCFSE density benchmark panel
 
 - New **VCFSE Density per 10,000 People** panel: Tees Valley's live density (active based-in VCFSE orgs per 10,000 residents) over the full weekly series, against **North East** region and **England** benchmark lines. Same per-10,000 definition as the State of the Sector headline and the Local Evidence Dashboard.
