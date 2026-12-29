@@ -133,6 +133,7 @@
       +'<div class="panel col-5 panel--noscope"><div class="panel-head"><div class="mxhead"><h2 class="j-mxtitle">Latest Snapshot</h2><span class="mxnav"><button type="button" class="snapnav j-mxprev" aria-label="Earlier snapshot">‹</button><button type="button" class="snapnav j-mxnext" aria-label="Later snapshot">›</button></span></div><div class="sub j-mxsub">Active based-in organisations</div></div><table class="matrix j-matrix"></table></div></section>'
       +'<section class="grid"><div class="panel col-12"><div class="panel-head"><h2 class="j-c1t">Active VCSE Organisations by Authority</h2><div class="sub j-c1sub">Based-in, active · one line per authority</div></div><div class="trendctl trendctl--inpanel"><label>Measure</label><input type="hidden" class="j-seg" value="ALL"><div class="segchips" role="group" aria-label="Measure"><button type="button" class="borchip is-active" data-value="ALL" aria-pressed="true" style="--cat:var(--tv-navy,#2A3B72)">All VCSE</button><button type="button" class="borchip" data-value="Charities" aria-pressed="false" style="--cat:var(--c-charity,#211D47)">Registered Charities</button><button type="button" class="borchip" data-value="CICs" aria-pressed="false" style="--cat:var(--c-cic,#E52D13)">CICs</button><button type="button" class="borchip" data-value="Societies" aria-pressed="false" style="--cat:var(--c-society,#6C1D45)">Registered Societies</button><button type="button" class="borchip" data-value="CASCs" aria-pressed="false" style="--cat:var(--c-casc,#0E8A4F)">CASCs</button></div><span class="tag j-scope"></span></div><div class="j-chart1"><div class="loading">Loading…</div></div><div class="legend j-leg1"></div></div></section>'
 
+      +'<section class="grid"><div class="panel col-12 panel--noscope"><div class="panel-head"><h2>VCFSE Density per 10,000 People</h2><div class="sub">Active based-in VCFSE organisations per 10,000 residents \u00b7 Tees Valley against the North East region and England</div></div><div class="j-chartD"><div class="loading">Loading\u2026</div></div><div class="legend j-legD"></div><div class="sub densnote">Tees Valley is the live State of the Sector figure; the North East and England lines are register-derived national benchmarks on the same per-10,000 definition, reconciling with Tees Valley within ~1\u20132%. Population: ONS mid-year estimates (Nomis).</div></div></section>'
       +'<div class="band"><h3>'+vicon("chart-pie",20)+'The Sector by Type</h3><div class="rule"></div></div>'
       +'<section class="grid"><div class="panel col-6"><div class="panel-head"><h2>Active Sector by Type</h2><div class="sub j-typesub"></div></div><div class="bars j-type"></div></div>'
       +'<div class="panel col-6"><div class="panel-head"><h2>'+vicon("users",18)+'Projected Whole Sector</h2><div class="sub">What NAVCA predicts vs what’s on the register</div></div><div class="j-proj"></div></div></section>'
@@ -166,18 +167,21 @@
     var SRC=root.getAttribute('data-src')||'', FB=root.getAttribute('data-fallback')||'';
     var ASRC=root.getAttribute('data-agg-src')||'', AFB=root.getAttribute('data-agg-fallback')||'';
     var GSRC=root.getAttribute('data-gloss-src')||'', GFB=root.getAttribute('data-gloss-fallback')||'';
+    var BSRC=root.getAttribute('data-bench-src')||'', BFB=root.getAttribute('data-bench-fallback')||'';
     var TITLE=root.getAttribute('data-title'); if(TITLE===null)TITLE='State of the Sector'; var AREA=root.getAttribute('data-area')||'Tees Valley';
     root.innerHTML=markup(TITLE,AREA);
-    var S={ root:root, tip:tip, DATA:[], AGG:null, GLOSS:null, hidden1:{}, hidden2:{}, range:'all' };
+    var S={ root:root, tip:tip, DATA:[], AGG:null, GLOSS:null, NEENG:null, hidden1:{}, hidden2:{}, hiddenD:{}, range:'all' };
     S.q=function(c){ return root.querySelector(c); };
     var spineChain=[]; if(SRC)spineChain.push(SRC); if(FB&&FB!==SRC)spineChain.push(FB);
     var aggChain=[]; if(ASRC)aggChain.push(ASRC); if(AFB&&AFB!==ASRC)aggChain.push(AFB);
-    var pending=3, live=false;
+    var pending=4, live=false;
     function done(){ if(--pending>0) return; boot(S,live); }
     fetchChain(spineChain.slice(),function(t,l){ if(t){ S.DATA=normalizeClusters(parseSpine(t)); if(l)live=true; } done(); });
     fetchChain(aggChain.slice(),function(t,l){ if(t){ try{ S.AGG=JSON.parse(t); }catch(e){} } done(); });
     var glossChain=[]; if(GSRC)glossChain.push(GSRC); if(GFB&&GFB!==GSRC)glossChain.push(GFB);
     fetchChain(glossChain.slice(),function(t,l){ if(t){ try{ var gj=JSON.parse(t), gm={}; (gj.entries||[]).forEach(function(e){ gm[e.id]=e; }); S.GLOSS=gm; }catch(e){} } done(); });
+    var benchChain=[]; if(BSRC)benchChain.push(BSRC); if(BFB&&BFB!==BSRC)benchChain.push(BFB);
+    fetchChain(benchChain.slice(),function(t,l){ if(t){ try{ S.NEENG=JSON.parse(t); }catch(e){} } done(); });
     document.addEventListener('click',function(ev){ if(!S.root.contains(ev.target)) S.root.querySelectorAll('.gl.gl-open').forEach(function(x){x.classList.remove('gl-open');}); });
     S.root.addEventListener('click',function(e){ var g=e.target.closest('.gl'); if(e.target.closest('.gl-pop a')) return; S.root.querySelectorAll('.gl.gl-open').forEach(function(x){ if(x!==g) x.classList.remove('gl-open'); }); if(g){ e.stopPropagation(); g.classList.toggle('gl-open'); } });
     var reRender=function(){ if(S.DATA.length||S.AGG) render(S); };
@@ -305,6 +309,7 @@
       drawChart(S,'.j-chart2',series2.filter(function(s){return !S.hidden2[s.key]&&s.pts.length;}),'.j-leg2',series2,S.hidden2);
       renderMatrix(S);
     }
+    drawDensity(S);
     if(A) renderDetail(S,A,sLabel);
   }
 
@@ -540,6 +545,18 @@
     return {v0:a,v1:b};
   }
   var RECON_BOUNDARY=Date.parse('2026-06-01');
+  function densTip(scope,date,per10k,active,pop){ return scope+' \u00b7 '+fmtDate(date)+': '+per10k+' per 10,000 ('+commas(active)+' active \u00b7 '+commas(pop)+' people)'; }
+  function drawDensity(S){
+    var host=S.q('.j-chartD'); if(!host) return;
+    if(!S.AGG||!S.AGG.snapshots){ host.innerHTML='<div class="loading">Density data unavailable.</div>'; return; }
+    var tvPts=[]; snapDatesList(S).forEach(function(d){ var b=S.AGG.snapshots[d]&&S.AGG.snapshots[d]["Tees Valley"]; var vd=b&&b.vcse_density; if(vd&&vd.per_10k!=null){ tvPts.push({t:Date.parse(d),date:d,v:vd.per_10k,partial:isPartialSnap(S,d),tip:densTip('Tees Valley',d,vd.per_10k,vd.active_orgs,vd.population)}); } });
+    var series=[{key:'TV',name:'Tees Valley',color:'var(--tv-navy,#2A3B72)',pts:tvPts}];
+    if(S.NEENG&&S.NEENG.points){ var pts=S.NEENG.points; var dates=Object.keys(pts).sort();
+      function benchPts(sk,nm){ var out=[]; dates.forEach(function(d){ var sc=pts[d].scopes&&pts[d].scopes[sk]; if(sc&&sc.per_10k!=null){ out.push({t:Date.parse(d),date:d,v:sc.per_10k,tip:densTip(nm,d,sc.per_10k,sc.active_total,sc.population)}); } }); return out; }
+      series.push({key:'NE',name:'North East',color:'var(--ne-rust,#B7410E)',pts:benchPts('northeast','North East'),dashed:true});
+      series.push({key:'ENG',name:'England',color:'var(--eng-ref,#7A8494)',pts:benchPts('england','England'),dashed:true}); }
+    drawChart(S,'.j-chartD',series.filter(function(s){return !S.hiddenD[s.key]&&s.pts.length;}),'.j-legD',series,S.hiddenD);
+  }
   function drawChart(S,hostSel,series,legSel,allSeries,hiddenMap){
     var host=S.q(hostSel), tip=S.tip;
     var cardBg=getComputedStyle((host.closest&&host.closest('.panel'))||host).backgroundColor||'#fff';
@@ -600,7 +617,7 @@
         var isEndPt=(i===0||i===s.pts.length-1);
         if(p.partial){ marks+='<circle class="mk" cx="'+X(p.t).toFixed(1)+'" cy="'+YP(p.v).toFixed(1)+'" r="3.2" fill="'+cardBg+'" stroke="'+s.color+'" stroke-width="1.6"/>'; }
         else if(showAll||isEndPt){ marks+='<circle class="mk" cx="'+X(p.t).toFixed(1)+'" cy="'+YP(p.v).toFixed(1)+'" r="3.4" fill="'+s.color+'" stroke="'+cardBg+'" stroke-width="1.2"/>'; }
-        marks+='<circle class="mk-hit" cx="'+X(p.t).toFixed(1)+'" cy="'+YP(p.v).toFixed(1)+'" r="11" data-l="'+esc(s.name+' · '+fmtDate(p.date)+': '+commas(p.v)+(p.partial?' · partial':''))+'"/>';
+        marks+='<circle class="mk-hit" cx="'+X(p.t).toFixed(1)+'" cy="'+YP(p.v).toFixed(1)+'" r="11" data-l="'+esc((p.tip||(s.name+' · '+fmtDate(p.date)+': '+commas(p.v)))+(p.partial?' · partial':''))+'"/>';
       });
       if(comp.length){ var last=comp[comp.length-1];
         if(s.secondary&&dual){ endlabs.push({x:X(last.t)-7,y:YP(last.v)+3,color:s.color,text:commas(last.v),anchor:'end'}); }

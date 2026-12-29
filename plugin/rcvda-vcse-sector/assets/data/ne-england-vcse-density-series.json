@@ -1,0 +1,274 @@
+{
+ "generated": "2026-12-29",
+ "title": "Tees Valley VCFSE density — North East and England benchmark series",
+ "definition": "active based-in registered VCFSE organisations per 10,000 people = active / ONS mid-year population x 10,000 (1dp). Identical to the Tees Valley State of the Sector headline and the Local Evidence Dashboard.",
+ "universe": "four registered segments (Charities, CICs, Societies, CASCs), placed-only by registered-office postcode -> ONSPD (Aug 2026); England=E92000001, North East=12 NE-region LADs, Tees Valley=5 boroughs.",
+ "population_source": "ONS mid-year population estimates (Nomis NM_2002_1), per-year; latest held year carried for points past the newest estimate.",
+ "basis_note": "Charities, Societies, CASCs counted from each point's own contemporaneous register edition (recovered CCEW extracts, FCA SocietyList editions, HMRC CASC history). CICs per the hybrid per-anchor basis below. Register-derived totals run ~1-2% below the FtC Tees Valley headline (documented offset); all three geographies use the same register method so the comparison is internally like-for-like.",
+ "points": {
+  "2019-01-01": {
+   "year": 2019,
+   "label": "2019-01-01",
+   "cic_basis": "exact: CH BasicCompanyData 2019-01-01",
+   "charity_edition": "RegPlusExtract Jan 2019",
+   "scopes": {
+    "teesvalley": {
+     "active_by_segment": {
+      "Charities": 976,
+      "Societies": 107,
+      "CASCs": 53,
+      "CICs": 148
+     },
+     "active_total": 1284,
+     "population": 674626,
+     "population_year": 2019,
+     "per_10k": 19.0
+    },
+    "northeast": {
+     "active_by_segment": {
+      "Charities": 5131,
+      "Societies": 514,
+      "CASCs": 249,
+      "CICs": 763
+     },
+     "active_total": 6657,
+     "population": 2636676,
+     "population_year": 2019,
+     "per_10k": 25.2
+    },
+    "england": {
+     "active_by_segment": {
+      "Charities": 157624,
+      "Societies": 7761,
+      "CASCs": 5783,
+      "CICs": 13401
+     },
+     "active_total": 184569,
+     "population": 56230056,
+     "population_year": 2019,
+     "per_10k": 32.8
+    }
+   }
+  },
+  "2022-01-01": {
+   "year": 2022,
+   "label": "2022-01-01",
+   "cic_basis": "interpolated: CH 2021-01-01 & 2023-01-01",
+   "charity_edition": "publicextract 2022-01-05",
+   "scopes": {
+    "teesvalley": {
+     "active_by_segment": {
+      "Charities": 989,
+      "Societies": 104,
+      "CASCs": 58,
+      "CICs": 262
+     },
+     "active_total": 1413,
+     "population": 690177,
+     "population_year": 2022,
+     "per_10k": 20.5
+    },
+    "northeast": {
+     "active_by_segment": {
+      "Charities": 5195,
+      "Societies": 518,
+      "CASCs": 272,
+      "CICs": 1184
+     },
+     "active_total": 7169,
+     "population": 2681888,
+     "population_year": 2022,
+     "per_10k": 26.7
+    },
+    "england": {
+     "active_by_segment": {
+      "Charities": 160905,
+      "Societies": 7962,
+      "CASCs": 6270,
+      "CICs": 22473
+     },
+     "active_total": 197610,
+     "population": 57189701,
+     "population_year": 2022,
+     "per_10k": 34.6
+    }
+   }
+  },
+  "2024-10-01": {
+   "year": 2024,
+   "label": "2024-10-01",
+   "cic_basis": "interpolated: CH 2023-01-01 & 2025-02-01",
+   "charity_edition": "publicextract 2024-10-07",
+   "scopes": {
+    "teesvalley": {
+     "active_by_segment": {
+      "Charities": 992,
+      "Societies": 97,
+      "CASCs": 50,
+      "CICs": 352
+     },
+     "active_total": 1491,
+     "population": 709524,
+     "population_year": 2024,
+     "per_10k": 21.0
+    },
+    "northeast": {
+     "active_by_segment": {
+      "Charities": 5176,
+      "Societies": 484,
+      "CASCs": 255,
+      "CICs": 1529
+     },
+     "active_total": 7444,
+     "population": 2748748,
+     "population_year": 2024,
+     "per_10k": 27.1
+    },
+    "england": {
+     "active_by_segment": {
+      "Charities": 158217,
+      "Societies": 7676,
+      "CASCs": 6033,
+      "CICs": 30757
+     },
+     "active_total": 202683,
+     "population": 58607170,
+     "population_year": 2024,
+     "per_10k": 34.6
+    }
+   }
+  },
+  "2026-03-01": {
+   "year": 2025,
+   "label": "2026-03-01",
+   "cic_basis": "exact: CH BasicCompanyData 2026-03-02",
+   "charity_edition": "publicextract 2026-03-09",
+   "scopes": {
+    "teesvalley": {
+     "active_by_segment": {
+      "Charities": 1006,
+      "Societies": 97,
+      "CASCs": 51,
+      "CICs": 372
+     },
+     "active_total": 1526,
+     "population": 712552,
+     "population_year": 2025,
+     "per_10k": 21.4
+    },
+    "northeast": {
+     "active_by_segment": {
+      "Charities": 5166,
+      "Societies": 481,
+      "CASCs": 255,
+      "CICs": 1762
+     },
+     "active_total": 7664,
+     "population": 2762746,
+     "population_year": 2025,
+     "per_10k": 27.7
+    },
+    "england": {
+     "active_by_segment": {
+      "Charities": 158391,
+      "Societies": 7740,
+      "CASCs": 6262,
+      "CICs": 37501
+     },
+     "active_total": 209894,
+     "population": 58834812,
+     "population_year": 2025,
+     "per_10k": 35.7
+    }
+   }
+  },
+  "2026-09-08": {
+   "year": 2025,
+   "label": "2026-09-08",
+   "cic_basis": "nearest: CH 2026-12-23",
+   "charity_edition": "publicextract 2026-09-06",
+   "scopes": {
+    "teesvalley": {
+     "active_by_segment": {
+      "Charities": 1027,
+      "Societies": 97,
+      "CASCs": 51,
+      "CICs": 382
+     },
+     "active_total": 1557,
+     "population": 712552,
+     "population_year": 2025,
+     "per_10k": 21.9
+    },
+    "northeast": {
+     "active_by_segment": {
+      "Charities": 5202,
+      "Societies": 481,
+      "CASCs": 255,
+      "CICs": 1872
+     },
+     "active_total": 7810,
+     "population": 2762746,
+     "population_year": 2025,
+     "per_10k": 28.3
+    },
+    "england": {
+     "active_by_segment": {
+      "Charities": 159210,
+      "Societies": 7762,
+      "CASCs": 6262,
+      "CICs": 41238
+     },
+     "active_total": 214472,
+     "population": 58834812,
+     "population_year": 2025,
+     "per_10k": 36.5
+    }
+   }
+  },
+  "2026-12-27": {
+   "year": 2025,
+   "label": "current",
+   "cic_basis": "exact: CH 2026-12-23",
+   "charity_edition": "publicextract 2026-11-25",
+   "scopes": {
+    "teesvalley": {
+     "active_by_segment": {
+      "Charities": 1038,
+      "Societies": 97,
+      "CASCs": 51,
+      "CICs": 382
+     },
+     "active_total": 1568,
+     "population": 712552,
+     "population_year": 2025,
+     "per_10k": 22.0
+    },
+    "northeast": {
+     "active_by_segment": {
+      "Charities": 5222,
+      "Societies": 484,
+      "CASCs": 258,
+      "CICs": 1872
+     },
+     "active_total": 7836,
+     "population": 2762746,
+     "population_year": 2025,
+     "per_10k": 28.4
+    },
+    "england": {
+     "active_by_segment": {
+      "Charities": 159456,
+      "Societies": 7783,
+      "CASCs": 6343,
+      "CICs": 41238
+     },
+     "active_total": 214820,
+     "population": 58834812,
+     "population_year": 2025,
+     "per_10k": 36.5
+    }
+   }
+  }
+ }
+}

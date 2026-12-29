@@ -2,6 +2,12 @@
 
 All notable changes to this plugin, most recent first. Format: `## YYYY-MM-DD — vX.Y.Z — description`.
 
+## 2026-12-29 — v0.5.47 — VCFSE density benchmark panel
+
+- New **VCFSE Density per 10,000 People** panel: Tees Valley's live density (active based-in VCFSE orgs per 10,000 residents) over the full weekly series, against **North East** region and **England** benchmark lines. Same per-10,000 definition as the State of the Sector headline and the Local Evidence Dashboard.
+- Tees Valley density is derived live from the aggregates feed (`vcse_density`); the NE and England lines read a new benchmark feed, `rcvda/england-vcse-density@main/data/ne-england-vcse-density-series.json` (jsDelivr, bundled fallback). Colours: TV navy, NE rust, England neutral grey (DESIGN.md); tooltips carry the underlying active count and population.
+- Reuses the existing line-chart renderer and its theme-aware tooltip; no change to any existing panel.
+
 ## 2026-12-18 — v0.5.46 — Refresh bundled fallback data
 
 - The bundled fallback copies (`assets/data/tees-valley-vcse-aggregates.json`, `tees-valley-vcse-timeseries.csv`) are refreshed to the current open-data: the CIC legal-form split now present across the full series (including the reconstructed historical anchors), the weekly captures through 2026-12-14, and the broken 2026-11-30 partial capture removed. Live reads over jsDelivr were already current; this brings the offline fallback into line.
