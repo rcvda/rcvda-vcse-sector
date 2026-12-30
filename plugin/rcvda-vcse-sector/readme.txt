@@ -2,7 +2,7 @@
 Contributors: RCVDA
 Requires at least: 6.0
 Tested up to: 6.6
-Stable tag: 0.5.50
+Stable tag: 0.5.51
 License: MIT
 
 "State of the Sector" — a living, weekly-updated dashboard of the registered VCSE sector size across the five Tees Valley authorities.
@@ -27,6 +27,10 @@ estate-wide and tracks dark mode). No external JavaScript libraries are used.
 [rcvda_vcse_sector title="State of the Sector"]  — override the heading
 
 == Changelog ==
+
+= 0.5.51 =
+* The charity-email figure now has its own Recorded Email card (donut + with/without), in the same form as Digital Presence and immediately to its left — a presentation refinement of the 0.5.50 feature; same data and definition.
+
 
 = 0.5.50 =
 * New: Digital Presence now shows registered charities with and without a recorded email (charities-denominated). Email is not carried by the weekly Find That Charity feed, so it is sourced from the Charity Commission monthly extract (charity_contact_email), refreshed when a new extract is filed; shown on recent captures only, like website presence.
