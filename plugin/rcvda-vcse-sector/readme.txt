@@ -2,7 +2,7 @@
 Contributors: RCVDA
 Requires at least: 6.0
 Tested up to: 6.6
-Stable tag: 0.5.47
+Stable tag: 0.5.49
 License: MIT
 
 "State of the Sector" — a living, weekly-updated dashboard of the registered VCSE sector size across the five Tees Valley authorities.
@@ -27,6 +27,14 @@ estate-wide and tracks dark mode). No external JavaScript libraries are used.
 [rcvda_vcse_sector title="State of the Sector"]  — override the heading
 
 == Changelog ==
+
+= 0.5.49 =
+* Fix: the Tees Valley line on the VCFSE Density panel now runs across the full series back to 2019, not just the recent weekly captures. The reconstructed historical anchors were being treated as partial points and dropped from the density line; they now plot like the count charts, with the reconstructed/weekly divider marking provenance.
+
+
+= 0.5.48 =
+* Organisation-type fills and sub-type shades now read the shared colour tokens from rcvda-core (one source of truth across the estate, light and dark); no visible change.
+
 
 = 0.5.47 =
 * New VCFSE Density per 10,000 panel: Tees Valley density over the weekly series against North East and England benchmark lines (same per-10,000 definition as the headline). NE/England read a new benchmark feed (england-vcse-density) with a bundled fallback; DESIGN.md colours; tooltips carry the active count and population.

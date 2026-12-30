@@ -2,6 +2,10 @@
 
 All notable changes to this plugin, most recent first. Format: `## YYYY-MM-DD — vX.Y.Z — description`.
 
+## 2026-12-30 — v0.5.49 — Fix Tees Valley density line truncated to recent captures
+
+- The **Tees Valley** line on the VCFSE Density panel now runs across the full series back to 2019, instead of only the live weekly captures from September 2026. The reconstructed historical anchors are flagged `_partial` in the aggregates feed (marking them as reconstructed); the density panel was passing that flag through to the line renderer, which drops partial points, so the pre-runner anchors were omitted. The Tees Valley density points are no longer marked partial — they plot like the count charts, with the reconstructed/weekly divider carrying the provenance. No change to the NE/England benchmark lines or any other panel.
+
 ## 2026-12-29 — v0.5.48 — Read shared organisation-type colour tokens
 
 - The VCFSE organisation-type fills and sub-type shades now read the shared `--ot-*` tokens emitted by rcvda-core (`inc/orgtype-colours.php`) instead of hard-coding the hex, with the former values kept as CSS fallbacks. No visible change — the organisation-type colours now have one source of truth across the estate, in light and dark mode. Needs rcvda-core v0.122.0+ for the tokens; falls back to the bundled values otherwise.

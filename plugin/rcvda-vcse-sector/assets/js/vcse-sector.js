@@ -549,7 +549,7 @@
   function drawDensity(S){
     var host=S.q('.j-chartD'); if(!host) return;
     if(!S.AGG||!S.AGG.snapshots){ host.innerHTML='<div class="loading">Density data unavailable.</div>'; return; }
-    var tvPts=[]; snapDatesList(S).forEach(function(d){ var b=S.AGG.snapshots[d]&&S.AGG.snapshots[d]["Tees Valley"]; var vd=b&&b.vcse_density; if(vd&&vd.per_10k!=null){ tvPts.push({t:Date.parse(d),date:d,v:vd.per_10k,partial:isPartialSnap(S,d),tip:densTip('Tees Valley',d,vd.per_10k,vd.active_orgs,vd.population)}); } });
+    var tvPts=[]; snapDatesList(S).forEach(function(d){ var b=S.AGG.snapshots[d]&&S.AGG.snapshots[d]["Tees Valley"]; var vd=b&&b.vcse_density; if(vd&&vd.per_10k!=null){ tvPts.push({t:Date.parse(d),date:d,v:vd.per_10k,partial:false,tip:densTip('Tees Valley',d,vd.per_10k,vd.active_orgs,vd.population)}); } });
     var series=[{key:'TV',name:'Tees Valley',color:'var(--tv-navy,#2A3B72)',pts:tvPts}];
     if(S.NEENG&&S.NEENG.points){ var pts=S.NEENG.points; var dates=Object.keys(pts).sort();
       function benchPts(sk,nm){ var out=[]; dates.forEach(function(d){ var sc=pts[d].scopes&&pts[d].scopes[sk]; if(sc&&sc.per_10k!=null){ out.push({t:Date.parse(d),date:d,v:sc.per_10k,tip:densTip(nm,d,sc.per_10k,sc.active_total,sc.population)}); } }); return out; }
