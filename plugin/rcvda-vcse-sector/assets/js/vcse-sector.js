@@ -100,7 +100,7 @@
     for(var dd=1;dd<=dim;dd++){ var key=y+'-'+('0'+(m+1)).slice(-2)+'-'+('0'+dd).slice(-2); var has=MAP.hasOwnProperty(key), on=(key===sel), pr=MAP[key];
       cells+= has ? '<button type="button" class="cal-cell cal-has'+(on?' is-active':'')+(pr?' cal-arch':'')+'" data-d="'+key+'"'+(on?' aria-current="date"':'')+'>'+dd+'</button>'
                   : '<span class="cal-cell cal-off">'+dd+'</span>'; }
-    var note=isPartialSnap(S,sel)?'<div class="snapnote">'+vicon('calendar',14)+'<span><b>Archive snapshot</b>, reconstructed from the registers: counts, founding, income, workforce and legal structure (income and workforce from each charity\u2019s latest annual return filed by this date). Only <b>digital presence</b> \u2014 whether a charity had a website then \u2014 isn\u2019t captured this far back; that panel marks itself.</span></div>':'';
+    var note=isPartialSnap(S,sel)?'<div class="snapnote">'+vicon('calendar',14)+'<span><b>Archive snapshot</b>, reconstructed from the registers: counts, founding, income, workforce and legal structure (income and workforce from each charity\u2019s latest annual return filed by this date). Only <b>digital presence</b> \u2014 whether a charity had a website or recorded email then \u2014 isn\u2019t captured this far back; that panel marks itself.</span></div>':'';
     host.innerHTML='<div class="cal-years">'+yrchips+'</div>'
       +'<div class="cal-head"><button type="button" class="snapnav j-calprev" aria-label="Previous month">\u2039</button><div class="cal-title">'+MN[m]+' '+y+'</div><button type="button" class="snapnav j-calnext" aria-label="Next month">\u203a</button></div>'
       +'<div class="cal-dow"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>'
@@ -150,7 +150,7 @@
       +'<div class="panel col-12"><div class="panel-head"><h2>'+vicon("building",18)+'Turnover Compared With the Business Base</h2><div class="sub j-onssub"></div></div><div class="j-onscmp"></div></div></section>'
 
       +'<div class="band"><h3>'+vicon("globe",20)+'Digital &amp; Projection</h3><div class="rule"></div></div>'
-      +'<section class="grid"><div class="panel col-6"><div class="panel-head"><h2>'+vicon("globe",18)+'Digital Presence</h2><div class="sub">Active organisations with a website</div></div><div class="donut-wrap"><svg class="j-donut" width="122" height="122" viewBox="0 0 132 132" role="img"></svg><div class="mini j-digmini" style="flex:1"></div></div></div></section>'
+      +'<section class="grid"><div class="panel col-6"><div class="panel-head"><h2>'+vicon("globe",18)+'Digital Presence</h2><div class="sub">Active organisations with a website</div></div><div class="donut-wrap"><svg class="j-donut" width="122" height="122" viewBox="0 0 132 132" role="img"></svg><div class="mini j-digmini" style="flex:1"></div></div><div class="mini j-emailmini"></div></div></section>'
 
       +'<div class="band"><h3>'+vicon("building",20)+'The Largest Organisations</h3><div class="rule"></div></div>'
       +'<section class="grid"><div class="panel col-12"><div class="panel-head"><h2>'+vicon("building",18)+'Ten Largest Active Organisations by Income</h2><div class="sub j-topsub"></div></div><table class="toptable j-top"></table></div></section>'
@@ -492,6 +492,13 @@
       +'<text x="66" y="62" text-anchor="middle" font-size="24" font-weight="800" fill="'+S.accInk+'">'+Math.round(wp)+'%</text>'
       +'<text x="66" y="82" text-anchor="middle" font-size="11" fill="'+col.muted+'">have a site</text>';
     S.q('.j-digmini').innerHTML='<div class="r"><span class="k">With a website</span><span>'+commas(A.has_web)+' <em class="pc">· '+pct(A.has_web,A.active)+'</em></span></div><div class="r"><span class="k">No website found</span><span>'+commas(A.active-A.has_web)+' <em class="pc">· '+pct(A.active-A.has_web,A.active)+'</em></span></div>';
+    }
+    // charity email presence (CCEW charity_contact_email; charities only)
+    if(A.has_email==null){ NC(['.j-emailmini']); } else {
+    var _et=A.has_email+A.no_email;
+    S.q('.j-emailmini').innerHTML='<div class="r se-head"><span class="k">'+vicon('mail',15)+'Registered charities with a recorded email</span><span>'+Math.round(A.email_pct)+'%</span></div>'
+      +'<div class="r"><span class="k">With a recorded email</span><span>'+commas(A.has_email)+' <em class="pc">· '+pct(A.has_email,_et)+'</em></span></div>'
+      +'<div class="r"><span class="k">No email recorded</span><span>'+commas(A.no_email)+' <em class="pc">· '+pct(A.no_email,_et)+'</em></span></div>';
     }
     // projection
     if(!A.navca){ NC(['.j-proj']); } else {
