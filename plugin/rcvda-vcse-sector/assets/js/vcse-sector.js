@@ -21,6 +21,7 @@
     'calendar':'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
     'pound-sterling':'<path d="M18 7c0-5.333-8-5.333-8 0"/><path d="M10 7v14"/><path d="M6 21h12"/><path d="M6 13h10"/>',
     'globe':'<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+    'mail':'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
     'building':'<rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/>',
     'book-open':'<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
     'scale':'<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
@@ -150,7 +151,7 @@
       +'<div class="panel col-12"><div class="panel-head"><h2>'+vicon("building",18)+'Turnover Compared With the Business Base</h2><div class="sub j-onssub"></div></div><div class="j-onscmp"></div></div></section>'
 
       +'<div class="band"><h3>'+vicon("globe",20)+'Digital &amp; Projection</h3><div class="rule"></div></div>'
-      +'<section class="grid"><div class="panel col-6"><div class="panel-head"><h2>'+vicon("mail",18)+'Recorded Email</h2><div class="sub">Registered charities with a recorded email</div></div><div class="donut-wrap"><svg class="j-donutE" width="122" height="122" viewBox="0 0 132 132" role="img"></svg><div class="mini j-emailmini" style="flex:1"></div></div></div><div class="panel col-6"><div class="panel-head"><h2>'+vicon("globe",18)+'Digital Presence</h2><div class="sub">Active organisations with a website</div></div><div class="donut-wrap"><svg class="j-donut" width="122" height="122" viewBox="0 0 132 132" role="img"></svg><div class="mini j-digmini" style="flex:1"></div></div></div></section>'
+      +'<section class="grid"><div class="panel col-6"><div class="panel-head"><h2>'+vicon("globe",18)+'Digital Presence</h2><div class="sub">Active organisations with a website</div></div><div class="donut-wrap"><svg class="j-donut" width="122" height="122" viewBox="0 0 132 132" role="img"></svg><div class="mini j-digmini" style="flex:1"></div></div></div><div class="panel col-6"><div class="panel-head"><h2>'+vicon("mail",18)+'Recorded Email</h2><div class="sub">Registered charities with a recorded email</div></div><div class="donut-wrap"><svg class="j-donutE" width="122" height="122" viewBox="0 0 132 132" role="img"></svg><div class="mini j-emailmini" style="flex:1"></div></div></div></section>'
 
       +'<div class="band"><h3>'+vicon("building",20)+'The Largest Organisations</h3><div class="rule"></div></div>'
       +'<section class="grid"><div class="panel col-12"><div class="panel-head"><h2>'+vicon("building",18)+'Ten Largest Active Organisations by Income</h2><div class="sub j-topsub"></div></div><table class="toptable j-top"></table></div></section>'

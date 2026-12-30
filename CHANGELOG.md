@@ -2,6 +2,10 @@
 
 All notable changes to this plugin, most recent first. Format: `## YYYY-MM-DD — vX.Y.Z — description`.
 
+## 2026-12-30 — v0.5.52 — Email card glyph + website-first order
+
+- The Recorded Email card now shows its mail glyph (added to the icon set; it was missing because `mail` was not in the bundled icon map), and the two cards are reordered so Digital Presence (website) sits first/left and Recorded Email second/right. Presentation only.
+
 ## 2026-12-30 — v0.5.51 — Recorded Email as its own card
 
 - The charity-email figure now sits in its own **Recorded Email** card — same form as Digital Presence (donut + with/without), immediately to its left — instead of a list appended inside the Digital Presence panel. Presentation only; same data, definition and source as 0.5.50.
