@@ -304,8 +304,9 @@ html[data-theme="dark"] .rcvda-vcse-sector{--ons-all:#8C97A8;--ons-np:#5A6BA8;}
 .rcvda-vcse-sector{--gl-bg:#ffffff;--gl-ink:#0e1f40;--gl-bd:#c3cedc;--gl-sh:rgba(14,31,64,.18);--gl-link:#033e8c;}
 html[data-theme="dark"] .rcvda-vcse-sector{--gl-bg:#1b2c4e;--gl-ink:#e8eef6;--gl-bd:#3a4f73;--gl-sh:rgba(0,0,0,.45);--gl-link:#6f97c8;}
 @media (prefers-color-scheme:dark){html:not([data-theme]) .rcvda-vcse-sector{--gl-bg:#1b2c4e;--gl-ink:#e8eef6;--gl-bd:#3a4f73;--gl-sh:rgba(0,0,0,.45);--gl-link:#6f97c8;}}
-.rcvda-vcse-sector .gl-pop{position:absolute;left:0;top:calc(100% + 7px);width:290px;max-width:78vw;z-index:50;background:var(--gl-bg);color:var(--gl-ink);border:1px solid var(--gl-bd);border-radius:10px;padding:11px 13px;box-shadow:0 8px 24px var(--gl-sh);font-size:.78rem;line-height:1.5;font-weight:400;opacity:0;visibility:hidden;transform:translateY(-3px);transition:opacity .12s,transform .12s;text-align:left;white-space:normal;}
-.rcvda-vcse-sector .gl:hover .gl-pop,.rcvda-vcse-sector .gl:focus .gl-pop,.rcvda-vcse-sector .gl.gl-open .gl-pop{opacity:1;visibility:visible;transform:translateY(0);}
+.rcvda-vcse-sector .gl-pop{position:absolute;left:0;top:calc(100% + 7px);width:290px;max-width:78vw;z-index:10000;background:var(--gl-bg);color:var(--gl-ink);border:1px solid var(--gl-bd);border-radius:10px;padding:11px 13px;box-shadow:0 8px 24px var(--gl-sh);font-size:.78rem;line-height:1.5;font-weight:400;display:none;text-align:left;white-space:normal;}
+.rcvda-vcse-sector .gl:hover .gl-pop,.rcvda-vcse-sector .gl:focus .gl-pop,.rcvda-vcse-sector .gl:focus-within .gl-pop,.rcvda-vcse-sector .gl.gl-open .gl-pop{display:block;animation:rcvda-vcse-gl .12s;}
+@keyframes rcvda-vcse-gl{from{opacity:0}to{opacity:1}}
 .rcvda-vcse-sector .gl-pop .gl-t{display:block;font-weight:800;margin-bottom:4px;}
 .rcvda-vcse-sector .gl-pop .gl-src{display:block;margin-top:7px;font-size:.72rem;}
 .rcvda-vcse-sector .gl-pop .gl-src a,.rcvda-vcse-sector .gloss .gl-src a{color:var(--gl-link);text-decoration:underline;}
@@ -361,3 +362,5 @@ html[data-theme="dark"] .rcvda-vcse-sector .cal-has.is-active{color:#10203f;}
 .rcvda-vcse-sector{--ne-rust:#B7410E;--eng-ref:#7A8494;}
 html[data-theme="dark"] .rcvda-vcse-sector{--eng-ref:#8C97A8;}
 .rcvda-vcse-sector .densnote{margin-top:.5rem;}
+/* Phones: tighten the Latest Snapshot and top-ten tables so they fit their panels; on the narrowest screens they scroll inside the panel. */
+@media(max-width:480px){.rcvda-vcse-sector table.toptable th,.rcvda-vcse-sector table.toptable td{padding-left:4px;padding-right:4px;}.rcvda-vcse-sector table.toptable{display:block;overflow-x:auto;}.rcvda-vcse-sector table.matrix{display:block;overflow-x:auto;font-size:.72rem;}.rcvda-vcse-sector table.matrix th{font-size:.64rem;letter-spacing:0;}.rcvda-vcse-sector table.matrix th,.rcvda-vcse-sector table.matrix td{padding-left:2px;padding-right:2px;}.rcvda-vcse-sector table.matrix td:first-child .chip{margin-right:4px;}.rcvda-vcse-sector .matrix .dlt{width:8px;margin-left:1px;}}

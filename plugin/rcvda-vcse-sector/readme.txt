@@ -2,7 +2,7 @@
 Contributors: RCVDA
 Requires at least: 6.0
 Tested up to: 6.6
-Stable tag: 0.5.52
+Stable tag: 0.5.53
 License: MIT
 
 "State of the Sector" — a living, weekly-updated dashboard of the registered VCSE sector size across the five Tees Valley authorities.
@@ -27,6 +27,10 @@ estate-wide and tracks dark mode). No external JavaScript libraries are used.
 [rcvda_vcse_sector title="State of the Sector"]  — override the heading
 
 == Changelog ==
+
+= 0.5.53 =
+* Glossary explanations near the right-hand edge now stay on screen on phones, and open above the floating buttons.
+
 
 = 0.5.52 =
 * Recorded Email card now shows its mail icon, and the two cards are reordered so Digital Presence (website) comes first.

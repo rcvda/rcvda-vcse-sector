@@ -2,6 +2,13 @@
 
 All notable changes to this plugin, most recent first. Format: `## YYYY-MM-DD — vX.Y.Z — description`.
 
+## 2026-12-31 — v0.5.53 — Glossary explanations stay on screen
+
+- An explanation opened from a term near the right-hand edge now slides left to stay inside the window, 8px clear of either edge. On phones it ran off the screen.
+- Closed explanations no longer take up layout space, so they cannot widen the page on small screens.
+- An open explanation now sits above the floating "back to top" and accessibility buttons.
+- The Latest Snapshot and top-ten tables now stay inside their panels on phones.
+
 ## 2026-12-30 — v0.5.52 — Email card glyph + website-first order
 
 - The Recorded Email card now shows its mail glyph (added to the icon set; it was missing because `mail` was not in the bundled icon map), and the two cards are reordered so Digital Presence (website) sits first/left and Recorded Email second/right. Presentation only.

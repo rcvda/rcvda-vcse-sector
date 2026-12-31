@@ -164,6 +164,18 @@
       +'<br><b>© RCVDA</b> · Peter Neal · Data CC BY-NC-SA 4.0 · Code MIT.</footer></div>';
   }
 
+  // Slide an open explanation sideways so it stays inside the window, 8px clear of either edge.
+  function keepPopInView(e){
+    var gl=e.target.closest&&e.target.closest('.gl'); if(!gl) return;
+    requestAnimationFrame(function(){
+      var pop=gl.querySelector('.gl-pop'); if(!pop) return;
+      pop.style.left='';
+      var r=pop.getBoundingClientRect(); if(!r.width) return;
+      var shift=Math.min(0,document.documentElement.clientWidth-8-r.right);
+      shift=Math.max(shift,8-r.left);
+      if(shift) pop.style.left=shift+'px';
+    });
+  }
   function initOne(root,tip){
     var SRC=root.getAttribute('data-src')||'', FB=root.getAttribute('data-fallback')||'';
     var ASRC=root.getAttribute('data-agg-src')||'', AFB=root.getAttribute('data-agg-fallback')||'';
@@ -184,6 +196,9 @@
     var benchChain=[]; if(BSRC)benchChain.push(BSRC); if(BFB&&BFB!==BSRC)benchChain.push(BFB);
     fetchChain(benchChain.slice(),function(t,l){ if(t){ try{ S.NEENG=JSON.parse(t); }catch(e){} } done(); });
     document.addEventListener('click',function(ev){ if(!S.root.contains(ev.target)) S.root.querySelectorAll('.gl.gl-open').forEach(function(x){x.classList.remove('gl-open');}); });
+    S.root.addEventListener('mouseover',keepPopInView);
+    S.root.addEventListener('focusin',keepPopInView);
+    S.root.addEventListener('click',keepPopInView);
     S.root.addEventListener('click',function(e){ var g=e.target.closest('.gl'); if(e.target.closest('.gl-pop a')) return; S.root.querySelectorAll('.gl.gl-open').forEach(function(x){ if(x!==g) x.classList.remove('gl-open'); }); if(g){ e.stopPropagation(); g.classList.toggle('gl-open'); } });
     var reRender=function(){ if(S.DATA.length||S.AGG) render(S); };
     if('MutationObserver' in window){ new MutationObserver(reRender).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']}); }
